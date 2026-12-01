@@ -1,0 +1,1051 @@
+{
+ "fecha": "2026-12-01T23:16:11.630Z",
+ "total": 116,
+ "fallos": 0,
+ "pruebas": [
+  {
+   "archivo": "pruebas/cobertura.test.ts",
+   "titulo_es": "cada criterio del catálogo tiene descripción y una prueba en pruebas/",
+   "titulo_en": "Every catalogue criterion has a description and a test in pruebas/",
+   "referencia": "CRITERIOS de tipos.ts y PLAN.md («cada criterio tiene su verificador con prueba») || CRITERIOS in tipos.ts and PLAN.md",
+   "es": "Recorre los criterios del catálogo: cada uno tiene una descripción bilingüe con sus números (describirCriterio) y aparece como { c: \"…\" } en algún archivo de pruebas de criterios. Si alguien agrega un criterio sin verificador ni prueba, esta prueba lo detecta.",
+   "en": "Goes through the catalogue: each criterion has a bilingual description with its numbers (describirCriterio) and appears as { c: \"…\" } in some criteria test file. If someone adds a criterion without checker or test, this catches it.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/cobertura.test.ts",
+   "titulo_es": "cada ejercicio y producto de las 16 semanas se evalúa sin errores internos",
+   "titulo_en": "Every exercise and product of the 16 weeks evaluates without internal errors",
+   "referencia": "las 16 unidades de src/contenido con su `inicial` || the 16 units in src/contenido with their `inicial`",
+   "es": "Evalúa todos los criterios de los ejercicios y productos con el estado inicial que trae cada uno (sin respuesta del estudiante). Ningún verificador puede lanzar un error ni responder «núcleo no disponible»: deben dar cumple/no cumple con su explicación. Los ejercicios de laboratorio no deben aprobarse solos con el inicial.",
+   "en": "Evaluates every criterion of the exercises and products with each one's initial state (no student answer). No checker may throw or answer “core not available”: they must give pass/fail with an explanation. Lab exercises must not pass by themselves with the initial state.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/cobertura.test.ts",
+   "titulo_es": "los `inicial` de las semanas se leen en los estados de los laboratorios",
+   "titulo_en": "The weeks' `inicial` states are read into the lab states",
+   "referencia": "convenciones de las unidades: latencia { modo, params, fijos }, alinear { referencia, toma }, medidor { audio: \"demo:…\" }, ia { herramientas } || unit conventions",
+   "es": "u10-e3 abre la latencia en la pestaña de presupuesto con la distancia fija; u11 abre el alineador con las muestras de demostración; u15 abre el medidor con la mezcla de demostración; u06 abre la declaración de IA con ACE-Step. Así lo que la semana escribe es lo que el estudiante ve y lo que se corrige.",
+   "en": "u10-e3 opens latency on the budget tab with the distance fixed; u11 opens the aligner with the demo samples; u15 opens the meter with the demo mix; u06 opens the AI statement with ACE-Step. So what the week writes is what the student sees and what gets graded.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/cobertura.test.ts",
+   "titulo_es": "cada escena calcula sus datos con el núcleo y se dibuja en varios instantes",
+   "titulo_en": "Every scene computes its data with the core and draws at several instants",
+   "referencia": "escenas/EscenaVista.tsx (props y tiempo t, para la web y Remotion) y escenas/datos.ts || EscenaVista and datos.ts",
+   "es": "Para cada paso de las 16 explicaciones: si la escena necesita datos (presupuesto, patrón, medidor, onda), el núcleo los calcula sin error (el patrón se analiza bien y el presupuesto tiene partes); la duración es finita y la escena se dibuja como HTML en t = 0, a la mitad y al final sin fallar. Es lo mismo que hará el video cuadro a cuadro.",
+   "en": "For each step of the 16 explanations: if the scene needs data (budget, pattern, meter, wave), the core computes it without error (the pattern parses and the budget has parts); the duration is finite and the scene renders to HTML at t = 0, halfway and at the end. It's what the video will do frame by frame.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/cobertura.test.ts",
+   "titulo_es": "los sonidos de las escenas no son silencio",
+   "titulo_en": "Scene sounds are not silent",
+   "referencia": "SonidoEscena de tipos.ts renderizado por el núcleo (patron.render, sintesis.render, demo.*) || SonidoEscena rendered by the core",
+   "es": "Cada sonido de escena (y el de cada escena «patron», aunque no traiga uno) se renderiza con el núcleo y su pico supera −40 dBFS: el botón de escuchar de la explicación nunca reproduce silencio ni falla.",
+   "en": "Every scene sound (and that of each “patron” scene, even without one) is rendered by the core and its peak exceeds −40 dBFS: the explanation's play button never plays silence or fails.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_audio.test.ts",
+   "titulo_es": "audio_duracion: la mezcla dura lo pedido",
+   "titulo_en": "audio_duracion: the mix lasts as requested",
+   "referencia": "u03-e5: beat de 8 compases, 15–40 s; 4 ciclos a 0,5 cps = 8 s || u03-e5: 8-bar beat, 15–40 s; 4 cycles at 0.5 cps = 8 s",
+   "es": "Un patrón de 8 ciclos a 0,5 cps son 16 s de música (8 compases a 120 BPM) más 1 s de cola que deja el núcleo para que suene la última nota: 17 s, cumple 15–40 s; uno de 4 ciclos dura 9 s y no. La duración sale del WAV leído por el núcleo.",
+   "en": "An 8-cycle pattern at 0.5 cps is 16 s of music (8 bars at 120 BPM) plus the 1 s tail the core leaves for the last note to ring: 17 s, meets 15–40 s; a 4-cycle one lasts 9 s and doesn't. The length comes from the WAV read by the core.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_audio.test.ts",
+   "titulo_es": "sonoridad y pico_real_max: medidos por el núcleo y tras normalizar",
+   "titulo_en": "sonoridad and pico_real_max: measured by the core and after normalising",
+   "referencia": "ITU-R BS.1770-4 y medir.normalizar; u15: −15…−13 LUFS y ≤ −1 dBTP || ITU-R BS.1770-4 and medir.normalizar; u15: −15…−13 LUFS and ≤ −1 dBTP",
+   "es": "La mezcla de demostración mezcla_baja.wav está a −24 LUFS: no cumple −15…−13. Tras normalizar con el núcleo a −14 LUFS / −1 dBTP, la versión normalizada cumple los dos criterios. Un silencio no tiene sonoridad y falla.",
+   "en": "The demo mix mezcla_baja.wav is at −24 LUFS: it fails −15…−13. After normalising with the core to −14 LUFS / −1 dBTP, the normalised version meets both criteria. Silence has no loudness and fails.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_audio.test.ts",
+   "titulo_es": "pico_real_max: un seno al máximo pasa de 0 dBTP",
+   "titulo_en": "pico_real_max: a full-scale sine goes over 0 dBTP",
+   "referencia": "u03: no pasar de 0 dBTP; pico real con sobremuestreo ×4 || u03: not over 0 dBTP; 4× oversampled true peak",
+   "es": "Un seno de 1 kHz a amplitud 1,0 llega a 0 dBTP (o algo más entre muestras): falla «≤ −1 dBTP». El mismo seno a 0,5 (−6 dB) cumple. El pico real lo calcula el núcleo.",
+   "en": "A 1 kHz sine at amplitude 1.0 reaches 0 dBTP (or a bit more between samples): fails “≤ −1 dBTP”. The same sine at 0.5 (−6 dB) passes. The true peak is computed by the core.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_audio.test.ts",
+   "titulo_es": "stems_minimos y misma_frecuencia: stems de igual duración y frecuencia",
+   "titulo_en": "stems_minimos and misma_frecuencia: stems of equal length and rate",
+   "referencia": "u04-e5: ≥ 4 stems de igual duración y frecuencia || u04-e5: ≥ 4 stems of equal length and rate",
+   "es": "Cuatro stems de 8 s a 48 kHz (batería, hi-hat, bajo y acordes, renderizados por el núcleo) cumplen «4 stems». Si uno dura 10 s, solo coinciden 3 y falla. Un stem a 44,1 kHz rompe «misma frecuencia».",
+   "en": "Four 8 s stems at 48 kHz (kick, hi-hat, bass and chords, rendered by the core) meet “4 stems”. If one lasts 10 s, only 3 match and it fails. A stem at 44.1 kHz breaks “same sample rate”.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_audio.test.ts",
+   "titulo_es": "midi_notas_min: notas de un archivo .mid",
+   "titulo_en": "midi_notas_min: notes of a .mid file",
+   "referencia": "SMF (MIDI 1.0): Note On con velocidad > 0; u03-e6 ≥ 8 notas, u09 ≥ 32 || SMF: Note On with velocity > 0; u03-e6 ≥ 8 notes, u09 ≥ 32",
+   "es": "Un .mid con 12 notas (como el que exporta Basic Pitch) cumple «≥ 8» y no cumple «≥ 32». Los Note On con velocidad 0 son apagados y no cuentan. Se lee con el lector SMF propio (formato 0 y 1).",
+   "en": "A .mid with 12 notes (like Basic Pitch exports) meets “≥ 8” and not “≥ 32”. Note Ons with velocity 0 are note-offs and don't count. It's read with our own SMF reader (format 0 and 1).",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_audio.test.ts",
+   "titulo_es": "sin el audio en memoria se usa la medición que dio el núcleo al cargarlo",
+   "titulo_en": "Without the audio in memory, the core's measurement at load time is used",
+   "referencia": "estado de Entrega guardado en localStorage (sin las muestras) || Delivery state saved in localStorage (without samples)",
+   "es": "Al recargar la página el audio ya no está en memoria (localStorage no guarda muestras), pero el estado conserva la medición que el núcleo hizo al cargar el archivo: el criterio la usa y da el mismo resultado.",
+   "en": "After reloading, the audio is no longer in memory (localStorage stores no samples), but the state keeps the measurement the core made when loading the file: the criterion uses it and gives the same result.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_comparador_licencias.test.ts",
+   "titulo_es": "rubrica_completa: cada plataforma puntuada en cada criterio",
+   "titulo_en": "rubrica_completa: every platform scored on every criterion",
+   "referencia": "u01-e6: 4 plataformas × 5 criterios || u01-e6: 4 platforms × 5 criteria",
+   "es": "Con 4 plataformas y 5 criterios todos puntuados aprueba. Si a una plataforma le falta un puntaje falla; con 3 plataformas también (se piden 4). Una rúbrica a medias no permite comparar.",
+   "en": "With 4 platforms and 5 criteria all scored it passes. If one platform lacks a score it fails; with 3 platforms too (4 are required). A half-filled rubric can't compare.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_comparador_licencias.test.ts",
+   "titulo_es": "rubrica_completa respeta la escala (0–3 o 1–5)",
+   "titulo_en": "rubrica_completa respects the scale (0–3 or 1–5)",
+   "referencia": "u01 puntúa de 0 a 3; la rúbrica general usa 1–5 || u01 scores 0 to 3; the general rubric uses 1–5",
+   "es": "En escala 0–3 un 0 es un puntaje válido; en escala 1–5 un 0 no cuenta (no está en la escala) y la rúbrica queda incompleta.",
+   "en": "On a 0–3 scale a 0 is a valid score; on a 1–5 scale a 0 doesn't count (outside the scale) and the rubric is incomplete.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_comparador_licencias.test.ts",
+   "titulo_es": "abiertas_y_cerradas: según las fichas y las plataformas propias",
+   "titulo_en": "abiertas_y_cerradas: from the cards and custom platforms",
+   "referencia": "contenido/plataformas.ts (campo abierto verificado) || contenido/plataformas.ts (verified abierto field)",
+   "es": "openDAW y Ardour son abiertas y BandLab y Soundtrap cerradas según sus fichas: 2 + 2 aprueba. Una plataforma propia marcada como abierta cuenta como abierta. Con solo abiertas no se cumple.",
+   "en": "openDAW and Ardour are open and BandLab and Soundtrap closed per their cards: 2 + 2 passes. A custom platform marked open counts as open. Only open ones doesn't pass.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_comparador_licencias.test.ts",
+   "titulo_es": "la rúbrica se exporta en CSV (;) y Markdown",
+   "titulo_en": "The rubric exports to CSV (;) and Markdown",
+   "referencia": "Excel en español abre CSV con «;»; Markdown para Moodle || Spanish Excel opens “;” CSV; Markdown for Moodle",
+   "es": "El CSV tiene una fila de encabezado y una por plataforma, separadas por punto y coma, con el total; el Markdown tiene la tabla con «Total» y la nota de cada plataforma.",
+   "en": "The CSV has a header row and one per platform, separated by semicolons, with the total; the Markdown has the table with “Total” and each platform's note.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_comparador_licencias.test.ts",
+   "titulo_es": "licencia_correcta: permiso y condiciones iguales a los del núcleo",
+   "titulo_en": "licencia_correcta: permission and conditions equal to the core's",
+   "referencia": "licencias.evaluar (nucleo/include/ppm/licencias.hpp); CC BY-NC prohíbe vender || licencias.evaluar; CC BY-NC forbids selling",
+   "es": "Para vender una obra CC BY-NC el núcleo dice «no se permite» con sus condiciones. Responder lo mismo aprueba; responder «sí» falla; acertar el permiso pero olvidar una condición también falla. Sin responder no aprueba.",
+   "en": "To sell a CC BY-NC work the core says “not allowed” with its conditions. Answering the same passes; answering “yes” fails; getting the permission right but missing a condition also fails. No answer doesn't pass.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_comparador_licencias.test.ts",
+   "titulo_es": "licencia_correcta acepta el inicial plano de las semanas y varios casos",
+   "titulo_en": "licencia_correcta accepts the weeks' flat initial state and several cases",
+   "referencia": "u02-e1 inicial = { software, obra, uso }; producto u02: 5 casos || u02-e1 initial = { software, obra, uso }; u02 product: 5 cases",
+   "es": "Un inicial { software: agpl3, uso: modificar_codigo } se lee como un caso. Con dos casos, ambos deben coincidir con el núcleo: si uno falla, el detalle dice cuál.",
+   "en": "An initial { software: agpl3, uso: modificar_codigo } is read as one case. With two cases both must match the core: if one fails, the detail says which.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_formularios_faust.test.ts",
+   "titulo_es": "lista_completa: los campos libres que pide cada ejercicio",
+   "titulo_en": "lista_completa: the free fields each exercise asks for",
+   "referencia": "u12-e5: roles, herramienta, frecuencia, clic, nombres, respaldo || u12-e5 fields",
+   "es": "Con los seis campos de u12-e5 escritos en el plan de sesión, cumple; si «respaldo» queda en blanco (solo espacios) falla y el detalle dice cuál falta. Los nombres de campo son libres por ejercicio: el laboratorio los dibuja y el verificador los busca.",
+   "en": "With u12-e5's six fields filled in the session plan, it passes; if “respaldo” is blank (only spaces) it fails and the detail names it. Field names are free per exercise: the lab draws them and the checker looks them up.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_formularios_faust.test.ts",
+   "titulo_es": "lista_completa en una ficha de varias filas",
+   "titulo_en": "lista_completa on a multi-row sheet",
+   "referencia": "u06-e6: inicial { ficha: recursos, recursos: 4 } || u06-e6: initial { ficha, recursos: 4 }",
+   "es": "El inicial «recursos: 4» crea una ficha de 4 filas. Un campo cuenta como completo solo si está lleno en las 4 filas: con la URL de una fila vacía, «url» falta.",
+   "en": "The initial “recursos: 4” creates a 4-row sheet. A field counts as complete only if filled on all 4 rows: with one row's URL empty, “url” is missing.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_formularios_faust.test.ts",
+   "titulo_es": "declaracion_ia: herramienta, versión, instrucción, parte y licencia",
+   "titulo_en": "declaracion_ia: tool, version, prompt, part and licence",
+   "referencia": "Norma 1 de IA del curso (Temario_PPM.md) || Course AI rule 1",
+   "es": "El inicial de u06-e7 trae solo herramienta y licencia (ACE-Step 1.5, MIT): no cumple. Al completar versión, instrucción y parte usada, cumple. Se cuentan solo las declaraciones completas.",
+   "en": "u06-e7's initial state has only tool and licence (ACE-Step 1.5, MIT): it fails. Completing version, prompt and part used makes it pass. Only complete statements count.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_formularios_faust.test.ts",
+   "titulo_es": "manifiesto_faircamp: catalog.eno y release.eno con los campos pedidos",
+   "titulo_en": "manifiesto_faircamp: catalog.eno and release.eno with the requested fields",
+   "referencia": "Faircamp 1.7 (faircamp.org/docs): title, base_url, release_artist, date AAAA-MM-DD, cover; u15-e5 || Faircamp 1.7 docs; u15-e5",
+   "es": "Con título del catálogo, título del lanzamiento, artista, licencia y portada se cumplen los campos de u15-e5 (catalog_title, release_title, artist, license, cover). Sin portada falla. Una fecha «1/12/2026» se rechaza porque Faircamp pide AAAA-MM-DD. El texto eno generado vuelve a leerse con las mismas claves.",
+   "en": "With catalogue title, release title, artist, licence and cover, u15-e5's fields (catalog_title, release_title, artist, license, cover) pass. Without a cover it fails. A date “1/12/2026” is rejected because Faircamp wants YYYY-MM-DD. The generated eno text reads back with the same keys.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_formularios_faust.test.ts",
+   "titulo_es": "faust_compila: libfaust compila o da el error real",
+   "titulo_en": "faust_compila: libfaust compiles or gives the real error",
+   "referencia": "@grame/faustwasm (libfaust en WebAssembly), el mismo compilador del Faust IDE || @grame/faustwasm, the same compiler as the Faust IDE",
+   "es": "Un sustractivo con os.sawtooth y fi.resonlp compila. «process = foo;» no compila y el detalle trae el mensaje del compilador («undefined symbol»). La prueba compila de verdad en Node, igual que el navegador.",
+   "en": "A subtractive synth with os.sawtooth and fi.resonlp compiles. “process = foo;” doesn't and the detail carries the compiler's message (“undefined symbol”). The test really compiles in Node, like the browser.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_formularios_faust.test.ts",
+   "titulo_es": "faust_parametros: controles de la interfaz generada",
+   "titulo_en": "faust_parametros: controls of the generated interface",
+   "referencia": "JSON de interfaz de Faust: hslider, vslider, nentry, button, checkbox; u13-e4 ≥ 3 || Faust UI JSON; u13-e4 ≥ 3",
+   "es": "El sustractivo declara 3 hslider: cumple «≥ 3» y no «≥ 4». Los grupos (vgroup) no cuentan como controles. El conteo sale del JSON que genera el compilador, no de buscar texto.",
+   "en": "The subtractive synth declares 3 hsliders: passes “≥ 3” and not “≥ 4”. Groups (vgroup) don't count as controls. The count comes from the compiler's JSON, not from text search.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_formularios_faust.test.ts",
+   "titulo_es": "faust_usa: funciones de librería, sin contar comentarios",
+   "titulo_en": "faust_usa: library functions, ignoring comments",
+   "referencia": "librerías estándar de Faust (os, fi, en, ba…); u13-e4: os.sawtooth y fi.resonlp || Faust standard libraries",
+   "es": "El sustractivo usa os.sawtooth y fi.resonlp: cumple. Si en.adsr solo aparece en un comentario, no cuenta y «en.adsr» falla.",
+   "en": "The subtractive synth uses os.sawtooth and fi.resonlp: passes. If en.adsr only appears in a comment, it doesn't count and “en.adsr” fails.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_patrones_red.test.ts",
+   "titulo_es": "patron_valido: el núcleo analiza la mini-notación o da el error",
+   "titulo_en": "patron_valido: the core parses the mini-notation or reports the error",
+   "referencia": "patron.analizar (subconjunto de Strudel/Tidal del PLAN) || patron.analizar (Strudel/Tidal subset in the PLAN)",
+   "es": "«bd [sd sd] hh» se analiza sin error; «bd [sd» (corchete sin cerrar) falla y el detalle trae el mensaje del núcleo para que el estudiante sepa dónde está el error.",
+   "en": "“bd [sd sd] hh” parses without error; “bd [sd” (unclosed bracket) fails and the detail carries the core's message so the student knows where the error is.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_patrones_red.test.ts",
+   "titulo_es": "patron_eventos: cantidad de eventos en los ciclos pedidos",
+   "titulo_en": "patron_eventos: number of events in the requested cycles",
+   "referencia": "u07-e1: 8 eventos en 1 ciclo; producto u07: ≥ 64 en 16 ciclos || u07-e1: 8 events in 1 cycle; u07 product: ≥ 64 in 16 cycles",
+   "es": "«bd*4 hh*4» da 8 eventos en un ciclo (cumple 8–8); «bd hh» da 2 (no cumple). En 16 ciclos, «bd sd» da 32 eventos y no llega a 64; «[bd sd, hh*2]» da 64 y sí.",
+   "en": "“bd*4 hh*4” gives 8 events in one cycle (meets 8–8); “bd hh” gives 2 (doesn't). Over 16 cycles, “bd sd” gives 32 events and doesn't reach 64; “[bd sd, hh*2]” gives 64 and does.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_patrones_red.test.ts",
+   "titulo_es": "patron_sonidos y patron_operadores",
+   "titulo_en": "patron_sonidos and patron_operators",
+   "referencia": "u14-e2: bd, hh, cp; u09-e3: operadores <> y ? || u14-e2: bd, hh, cp; u09-e3: operators <> and ?",
+   "es": "«bd hh cp hh» usa bd, hh y cp; sin cp falla. «sine:0 <sine:4 sine:7> sine:2?» usa los operadores < > y ?; «sine:0 sine:2» no. Los operadores los informa el núcleo al analizar.",
+   "en": "“bd hh cp hh” uses bd, hh and cp; without cp it fails. “sine:0 <sine:4 sine:7> sine:2?” uses the < > and ? operators; “sine:0 sine:2” doesn't. The operators are reported by the core.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_patrones_red.test.ts",
+   "titulo_es": "patron_distinto_por_ciclo: la alternancia cambia los ciclos",
+   "titulo_en": "patron_distinto_por_ciclo: alternation changes the cycles",
+   "referencia": "< > alterna un elemento por ciclo (Tidal/Strudel) || < > alternates one element per cycle (Tidal/Strudel)",
+   "es": "«bd <sd cp>» suena distinto en el ciclo 1 y en el 2: cumple. «bd sd» repite lo mismo en los 4 ciclos: falla y sugiere < >, ? o /n.",
+   "en": "“bd <sd cp>” sounds different in cycles 1 and 2: passes. “bd sd” repeats the same in all 4 cycles: fails and suggests < >, ? or /n.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_patrones_red.test.ts",
+   "titulo_es": "el enlace a strudel.cc lleva el patrón como s(\"…\") en base64",
+   "titulo_en": "The strudel.cc link carries the pattern as s(\"…\") in base64",
+   "referencia": "strudel.cc lee el código de la dirección: #base64(UTF-8) codificado para URL || strudel.cc reads the code from the URL hash",
+   "es": "El patrón «bd sd» se convierte en setcps(0.5) y s(\"bd sd\"); la dirección es https://strudel.cc/# seguida del base64 de ese texto, y al decodificarla vuelve el mismo código (con tildes incluidas).",
+   "en": "The pattern “bd sd” becomes setcps(0.5) and s(\"bd sd\"); the URL is https://strudel.cc/# followed by that text in base64, and decoding it gives back the same code (accents included).",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_patrones_red.test.ts",
+   "titulo_es": "latencia_total_max: el presupuesto del núcleo frente al límite",
+   "titulo_en": "latencia_total_max: the core's budget against the limit",
+   "referencia": "latencia.presupuesto; ≤ 25 ms se toca junto (Chafe y Gurevich 2004) || ≤ 25 ms: playing together",
+   "es": "La configuración inicial de u10-e3 (wifi, búfer 512, interfaz interna, jitter 15 ms, 300 km) pasa de 25 ms; con fibra, búfer 64, interfaz profesional y jitter 4 ms baja de 25 ms y cumple. El total lo calcula el núcleo.",
+   "en": "u10-e3's initial setup (Wi-Fi, 512 buffer, built-in interface, 15 ms jitter, 300 km) exceeds 25 ms; with fibre, 64 buffer, pro interface and 4 ms jitter it drops under 25 ms and passes. The total comes from the core.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_patrones_red.test.ts",
+   "titulo_es": "huecos_max: más búfer de jitter, menos huecos",
+   "titulo_en": "huecos_max: more jitter buffer, fewer gaps",
+   "referencia": "latencia.simular (búfer de jitter con semilla PCG32) || latencia.simular (seeded jitter buffer)",
+   "es": "Con 12 ms de jitter y un búfer de 1 paquete (u10-e4) hay muchos huecos y no cumple «≤ 2»; con un búfer de 8 paquetes el núcleo cuenta menos huecos y, con la misma semilla, el resultado es siempre el mismo.",
+   "en": "With 12 ms jitter and a 1-packet buffer (u10-e4) there are many gaps and it fails “≤ 2”; with an 8-packet buffer the core counts fewer gaps and, with the same seed, the result is always the same.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_patrones_red.test.ts",
+   "titulo_es": "golpes_precision: desviación media y cantidad de golpes",
+   "titulo_en": "golpes_precision: mean deviation and tap count",
+   "referencia": "u10-e5: ≥ 16 golpes con desviación media ≤ 30 ms || u10-e5: ≥ 16 taps with mean deviation ≤ 30 ms",
+   "es": "16 golpes que se desvían ±20 ms tienen media 20 ms y cumplen; 16 golpes a +45 ms no; 10 golpes, aunque perfectos, no alcanzan los 16 pedidos. La media usa el valor absoluto: adelantarse también cuenta.",
+   "en": "16 taps deviating ±20 ms average 20 ms and pass; 16 taps at +45 ms don't; 10 taps, even perfect, don't reach the 16 required. The mean uses absolute values: rushing also counts.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_patrones_red.test.ts",
+   "titulo_es": "intervalo_ninjam: BPI × 60 / BPM según el núcleo",
+   "titulo_en": "intervalo_ninjam: BPI × 60 / BPM per the core",
+   "referencia": "u12-e1: 120 BPM y BPI 16 = 8 s (ninjam.intervalo) || u12-e1: 120 BPM and BPI 16 = 8 s",
+   "es": "120 BPM con BPI 16 da 8 s y el estudiante escribe 8: cumple. 100 BPM con BPI 16 da 9,6 s: no. Si no escribe su cálculo, o escribe 8,5 s, falla: el ejercicio pide calcular, no solo dejar la sala configurada.",
+   "en": "120 BPM with BPI 16 gives 8 s and the student types 8: passes. 100 BPM with BPI 16 gives 9.6 s: doesn't. Without a typed calculation, or with 8.5 s, it fails: the exercise asks to compute, not just leave the room set up.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_patrones_red.test.ts",
+   "titulo_es": "desfase_max_ms: la toma de demostración llega 37 ms tarde y se alinea",
+   "titulo_en": "desfase_max_ms: the demo take arrives 37 ms late and gets aligned",
+   "referencia": "medir.alinear (correlación cruzada normalizada, ±2 s); muestras de scripts/generar_muestras.mjs || medir.alinear; samples from scripts/generar_muestras.mjs",
+   "es": "El núcleo mide que bajo_remoto.wav llega 37 ms tarde respecto de bateria_referencia.wav. Sin ajuste el residual es 37 ms y falla «≤ 2 ms»; adelantando B 37 ms el residual es 0 y cumple; un ajuste de −30 ms deja 7 ms y falla.",
+   "en": "The core measures bajo_remoto.wav arriving 37 ms late relative to bateria_referencia.wav. Without adjustment the residual is 37 ms and fails “≤ 2 ms”; moving B 37 ms earlier leaves 0 and passes; a −30 ms adjustment leaves 7 ms and fails.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_preguntas.test.ts",
+   "titulo_es": "opcion: solo la opción correcta aprueba",
+   "titulo_en": "opcion: only the correct option passes",
+   "referencia": "criterio { c: \"opcion\", correcta } de tipos.ts || criterion { c: \"opcion\", correcta } in tipos.ts",
+   "es": "Con la correcta en la posición 2, responder 2 aprueba; 0 no aprueba y no responder tampoco (pide elegir). Así una pregunta sin responder nunca cuenta como aprobada.",
+   "en": "With the correct answer at position 2, answering 2 passes; 0 does not and no answer doesn't either (it asks to choose). So an unanswered question never counts as passed.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_preguntas.test.ts",
+   "titulo_es": "opciones_multiples: todas las correctas y ninguna incorrecta",
+   "titulo_en": "opciones_multiples: all correct and no wrong ones",
+   "referencia": "criterio opciones_multiples (conjunto exacto) || opciones_multiples criterion (exact set)",
+   "es": "Si las correctas son 1 y 3: marcar [1, 3] aprueba; [1] falla (falta una); [1, 3, 0] falla (sobra una). El detalle cuenta cuántas faltan y cuántas sobran para que el estudiante sepa qué corregir.",
+   "en": "If the correct ones are 1 and 3: marking [1, 3] passes; [1] fails (one missing); [1, 3, 0] fails (one extra). The detail counts missing and extra so the student knows what to fix.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_preguntas.test.ts",
+   "titulo_es": "orden: la permutación exacta",
+   "titulo_en": "orden: the exact permutation",
+   "referencia": "criterio orden { correcto: number[] } || orden criterion { correcto: number[] }",
+   "es": "El orden [2, 0, 1] aprueba solo si se responde exactamente [2, 0, 1]; con dos pasos cambiados falla y el detalle dice cuántos pasos están en su lugar. Una lista incompleta pide ordenar todos.",
+   "en": "The order [2, 0, 1] passes only if exactly [2, 0, 1] is answered; with two steps swapped it fails and the detail says how many are in place. An incomplete list asks to order all of them.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_preguntas.test.ts",
+   "titulo_es": "respuesta_numerica: dentro de la tolerancia, con coma o punto",
+   "titulo_en": "respuesta_numerica: within tolerance, comma or point",
+   "referencia": "u10-e1: 128 / 48 000 s = 2,67 ms ± 0,05 || u10-e1: 128 / 48,000 s = 2.67 ms ± 0.05",
+   "es": "Para 2,67 ± 0,05: «2,667» (con coma decimal, como escribe un estudiante en español) y 2.7 aprueban; 2.8 no. Un texto que no es número pide escribir un número. La tolerancia evita rechazar redondeos razonables.",
+   "en": "For 2.67 ± 0.05: “2,667” (decimal comma, as a Spanish-speaking student writes) and 2.7 pass; 2.8 doesn't. Non-numeric text asks for a number. The tolerance avoids rejecting reasonable rounding.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/ejercicios_alcanzables.test.ts",
+   "titulo_es": "huecos_max: hay un búfer del deslizador (1–16 paquetes) que cumple",
+   "titulo_en": "huecos_max: some buffer on the slider (1–16 packets) passes",
+   "referencia": "u10-e4 · latencia.simular (semilla fija) || u10-e4 · latencia.simular (fixed seed)",
+   "es": "Para cada ejercicio con huecos_max simula el búfer de 1 a 16 paquetes (el rango del deslizador) con los demás datos del ejercicio, y exige que alguno cumpla y que el de 1 paquete no (si no, no habría nada que ajustar).",
+   "en": "For each exercise with huecos_max it simulates buffers from 1 to 16 packets (the slider's range) with the exercise's other data, and requires one of them to pass and the 1-packet buffer not to (otherwise there'd be nothing to adjust).",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/escenas_red.test.ts",
+   "titulo_es": "las redes de las semanas se disponen sin solapes, en los dos idiomas",
+   "titulo_en": "The weeks' network scenes lay out without overlaps, in both languages",
+   "referencia": "escenas/red_disposicion.ts (cajas de nodos, nombres y etiquetas en el lienzo 960×540) || red_disposicion.ts",
+   "es": "Para cada escena «red» de las 16 semanas (y para una red apretada de prueba con nodos casi encima unos de otros) se calcula la disposición en español y en inglés: ningún nombre ni etiqueta de ms choca con un nodo, con otro nombre o con otra etiqueta, y todo queda dentro del lienzo. Antes, en la semana 10 la etiqueta «6 ms» quedaba debajo del nodo de Medellín.",
+   "en": "For every “red” scene of the 16 weeks (and for a cramped test network with nearly overlapping nodes) the layout is computed in Spanish and English: no name or ms label hits a node, another name or another label, and everything stays inside the canvas. Before, in week 10 the “6 ms” label sat under the Medellín node.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/informe.test.ts",
+   "titulo_es": "nota de 0 a 5 proporcional a los ejercicios, con un decimal",
+   "titulo_en": "0–5 grade proportional to exercises, one decimal",
+   "referencia": "PIAA VIII: «nota de 0 a 5 del tablero» (10 % del seguimiento); escala colombiana 0,0–5,0 || PIAA VIII: “0–5 grade from the dashboard” (10 % follow-up); Colombian 0.0–5.0 scale",
+   "es": "La nota es 5 × aprobados ÷ total, redondeada a un decimal: 0 de 110 da 0,0; 55 de 110 da 2,5; 110 de 110 da 5,0; 66 de 110 da 3,0 (la nota mínima aprobatoria). Más aprobados de los que existen no superan 5. Es la cifra que el tutor copia al calificador de Moodle.",
+   "en": "The grade is 5 × passed ÷ total, rounded to one decimal: 0 of 110 gives 0.0; 55 of 110 gives 2.5; 110 of 110 gives 5.0; 66 of 110 gives 3.0 (the minimum passing grade). More passes than exist never exceed 5. It is the figure the tutor copies into the Moodle gradebook.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/informe.test.ts",
+   "titulo_es": "el resumen cuenta los 103 ejercicios y los 16 productos por semana",
+   "titulo_en": "The summary counts the 103 exercises and 16 products by week",
+   "referencia": "las 16 unidades de src/contenido (103 ejercicios) || the 16 units in src/contenido (103 exercises)",
+   "es": "Con todos los ejercicios de la semana 3 y su producto aprobados, el informe dice 16 semanas, 103 ejercicios en total, los de la semana 3 aprobados y sin pendientes, el producto 3 aprobado y el resto pendiente. La nota sale del mismo conteo. Si el resumen se descuadrara, el tutor calificaría con cifras falsas.",
+   "en": "With all of week 3's exercises and its product passed, the report shows 16 weeks, 103 exercises in total, week 3's passed with none pending, product 3 passed and the rest pending. The grade comes from the same count. If the summary were off, the tutor would grade with false figures.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/informe.test.ts",
+   "titulo_es": "la huella delata un informe cambiado a mano",
+   "titulo_en": "The fingerprint exposes a hand-edited report",
+   "referencia": "FNV-1a de 32 bits sobre el JSON con claves ordenadas || 32-bit FNV-1a over the key-sorted JSON",
+   "es": "Un informe recién descargado se lee como íntegro, aunque se guarde con otra sangría o con las claves en otro orden. Si alguien sube su nota o agrega un ejercicio aprobado en el archivo, la huella deja de coincidir y el tablero lo marca ⚠. No es una firma digital (se podría recalcular), pero evita que un archivo dañado o retocado pase sin aviso.",
+   "en": "A freshly downloaded report reads as intact, even if saved with other indentation or keys in another order. If someone raises their grade or adds a passed exercise in the file, the fingerprint stops matching and the dashboard flags it ⚠. It is not a digital signature (it could be recomputed), but it keeps a damaged or tampered file from slipping through unnoticed.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/informe.test.ts",
+   "titulo_es": "el tablero rehace las cifras: una nota cambiada a mano no cuenta",
+   "titulo_en": "The dashboard recomputes the figures: a hand-edited grade doesn't count",
+   "referencia": "nota = 5 × aprobados ÷ 103 sobre aprobadosPorId (PIAA VIII) || grade = 5 × passed ÷ 103 over aprobadosPorId (PIAA VIII)",
+   "es": "Un informe con 99 ejercicios aprobados al que alguien le escribió nota 5 se muestra con su nota verdadera, 4,8, porque el tablero vuelve a contar los aprobados con las unidades del curso; la lectura sigue diciendo que el archivo no es íntegro. La «semana actual» del grupo es la última con algún ejercicio o producto aprobado, y hasta ahí se listan los productos pendientes.",
+   "en": "A report with 99 passed exercises where someone typed grade 5 shows its true grade, 4.8, because the dashboard recounts the passes against the course units; the reading still says the file isn't intact. The group's “current week” is the last one with any passed exercise or product, and pending products are listed up to there.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/informe.test.ts",
+   "titulo_es": "el tablero rechaza archivos que no son informes",
+   "titulo_en": "The dashboard rejects files that aren't reports",
+   "referencia": "campo tipo = «ppm-tspm-informe», version = 1 || field tipo = “ppm-tspm-informe”, version = 1",
+   "es": "Un archivo que no es JSON, un JSON de otra cosa (por ejemplo un proyecto exportado), una versión futura o un informe sin sus campos se rechazan con un motivo, en vez de mostrar una fila vacía o romper el tablero.",
+   "en": "A file that isn't JSON, a JSON of something else (an exported project, say), a future version or a report missing its fields are rejected with a reason, instead of showing an empty row or breaking the dashboard.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/informe.test.ts",
+   "titulo_es": "vale el informe más reciente de cada estudiante",
+   "titulo_en": "Each student's latest report counts",
+   "referencia": "Papel del tutor: el tablero se revisa cada semana con lo último entregado || Tutor role: the dashboard is reviewed weekly with the latest submission",
+   "es": "Si «Ana Pérez» entrega el informe de la semana 2 y el de la semana 5, el tablero muestra solo el de la semana 5, aunque el nombre llegue con otras mayúsculas o espacios. Así la tabla tiene una fila por estudiante, ordenada por nombre.",
+   "en": "If “Ana Pérez” hands in her week 2 report and her week 5 report, the dashboard shows only week 5's, even if the name comes with other capitals or spaces. So the table has one row per student, sorted by name.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/informe.test.ts",
+   "titulo_es": "ejercicios más fallados: los intentaron y no los aprueban",
+   "titulo_en": "Hardest exercises: tried and not passed",
+   "referencia": "Papel del tutor: decidir el encuentro «a partir del tablero (ejercicios más fallados)» || Tutor role: plan the session “from the dashboard (most-failed exercises)”",
+   "es": "Tres estudiantes: todos intentaron el ejercicio A y solo uno lo aprobó (tras 4 intentos); el B lo aprobaron todos a la primera; el C lo intentó uno sin aprobar. La lista pone primero A (2 sin aprobar), después C (1), y deja fuera B, que no cuesta. Un ejercicio que nadie intentó tampoco aparece: no se puede saber si cuesta.",
+   "en": "Three students: all tried exercise A and only one passed it (after 4 attempts); everyone passed B first time; one tried C without passing. The list puts A first (2 not passed), then C (1), and leaves out B, which isn't hard. An exercise nobody tried doesn't appear either: we can't tell whether it's hard.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/informe.test.ts",
+   "titulo_es": "CSV del grupo listo para Excel en español y en inglés",
+   "titulo_en": "Group CSV ready for Excel in Spanish and English",
+   "referencia": "RFC 4180 (comillas dobles); Excel con configuración regional de Colombia: separador «;» y coma decimal || RFC 4180 (double quotes); Excel with Colombian regional settings: “;” separator and decimal comma",
+   "es": "El CSV empieza con BOM (para que Excel lea las tildes), tiene una cabecera y una fila por estudiante. En español separa con «;» y escribe la nota con coma (2,7); en inglés separa con «,» y usa punto. Un nombre con comillas o separadores va entre comillas dobles, así no corre las columnas. Un informe retocado queda marcado MODIFICADO.",
+   "en": "The CSV starts with a BOM (so Excel reads accents), has a header and one row per student. In Spanish it separates with “;” and writes the grade with a comma (2,7); in English it separates with “,” and uses a point. A name with quotes or separators goes in double quotes, so it doesn't shift the columns. A tampered report is flagged MODIFIED.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/informe.test.ts",
+   "titulo_es": "nombre de archivo sin tildes ni espacios",
+   "titulo_en": "File name without accents or spaces",
+   "referencia": "regla del disco exFAT del proyecto (NFD/NFC) y nombres que Moodle conserva || the project's exFAT disk rule (NFD/NFC) and names Moodle keeps",
+   "es": "«María José Núñez» descarga informe_PPM_Maria_Jose_Nunez_2026-12-01.json: sin tildes ni espacios, con la fecha. Así el archivo no cambia de nombre al pasar por Moodle o por un disco exFAT, y el tutor los ordena por estudiante.",
+   "en": "“María José Núñez” downloads informe_PPM_Maria_Jose_Nunez_2026-12-01.json: no accents or spaces, with the date. So the file keeps its name through Moodle or an exFAT disk, and the tutor can sort them by student.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/licencias_condiciones.test.ts",
+   "titulo_es": "todas las condiciones del núcleo se pueden marcar",
+   "titulo_en": "every core condition can be marked",
+   "referencia": "licencias.hpp (condiciones del núcleo) || licencias.hpp (core conditions)",
+   "es": "Lee los identificadores de condición del núcleo y comprueba que cada uno tiene su interruptor en el asistente; sin él, un caso con esa condición (por ejemplo CC0) no se podría aprobar.",
+   "en": "Reads the core's condition ids and checks each one has its toggle in the assistant; without it, a case with that condition (e.g. CC0) could never pass.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "el lector WAV de JavaScript lee lo mismo que el núcleo",
+   "titulo_en": "The JavaScript WAV reader reads the same as the core",
+   "referencia": "WAV PCM 16/24 bits y flotante 32 (RIFF/WAVE); wav.leer del núcleo || PCM 16/24-bit and float 32 WAV; core wav.leer",
+   "es": "Un patrón renderizado por el núcleo se escribe en WAV de 24 bits con el núcleo y se lee con el lector JS y con wav.leer: misma frecuencia, mismos canales, misma cantidad de muestras y diferencias menores a una unidad de 24 bits. El lector JS solo sirve para abrir archivos si el núcleo tarda; medir lo hace siempre el núcleo.",
+   "en": "A pattern rendered by the core is written as 24-bit WAV with the core and read with the JS reader and with wav.leer: same rate, channels and sample count, differences under one 24-bit step. The JS reader only opens files if the core is slow; measuring is always done by the core.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "desplazar mueve la pista y el núcleo lo mide",
+   "titulo_en": "desplazar shifts the track and the core measures it",
+   "referencia": "medir.alinear (> 0: b llega tarde) || medir.alinear (> 0: b arrives late)",
+   "es": "Retrasar la batería de demostración 12 ms con desplazar() hace que el núcleo mida un desfase de 12 ms (± una muestra) entre el original y la copia, y la duración no cambia. Es la operación que usa el alineador para el ajuste del estudiante.",
+   "en": "Delaying the demo drums by 12 ms with desplazar() makes the core measure a 12 ms offset (± one sample) between original and copy, with the same length. It's the operation the aligner uses for the student's adjustment.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "normalizar lleva la mezcla a −14 LUFS sin pasar −1 dBTP",
+   "titulo_en": "normalizar brings the mix to −14 LUFS without exceeding −1 dBTP",
+   "referencia": "medir.normalizar con limitador de pico real; objetivo de plataformas −14 LUFS / −1 dBTP || medir.normalizar with true-peak limiter",
+   "es": "La mezcla de demostración a −24 LUFS, normalizada por el núcleo, queda a −14 ± 0,5 LUFS y con pico real ≤ −1 dBTP (+0,1 de margen de medición). Es lo que hace el botón del medidor antes de descargar el WAV.",
+   "en": "The demo mix at −24 LUFS, normalised by the core, ends at −14 ± 0.5 LUFS with true peak ≤ −1 dBTP (+0.1 measuring margin). It's what the meter's button does before downloading the WAV.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u01_u08.test.ts",
+   "titulo_es": "hay 8 unidades con id uNN, semana 1–8 y la unidad del PIAA del temario",
+   "titulo_en": "Content structure: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · hay 8 unidades con id uNN, semana 1–8 y la unidad del PIAA del temario",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · hay 8 unidades con id uNN, semana 1–8 y la unidad del PIAA del temario. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · hay 8 unidades con id uNN, semana 1–8 y la unidad del PIAA del temario. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u01_u08.test.ts",
+   "titulo_es": "cada unidad tiene 3–5 objetivos, 6–9 pasos y 4–7 ejercicios",
+   "titulo_en": "Content structure: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · cada unidad tiene 3–5 objetivos, 6–9 pasos y 4–7 ejercicios",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · cada unidad tiene 3–5 objetivos, 6–9 pasos y 4–7 ejercicios. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · cada unidad tiene 3–5 objetivos, 6–9 pasos y 4–7 ejercicios. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u01_u08.test.ts",
+   "titulo_es": "los ids de ejercicio son únicos y siguen el formato uNN-eK",
+   "titulo_en": "Content structure: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · los ids de ejercicio son únicos y siguen el formato uNN-eK",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · los ids de ejercicio son únicos y siguen el formato uNN-eK. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · los ids de ejercicio son únicos y siguen el formato uNN-eK. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u01_u08.test.ts",
+   "titulo_es": "todo criterio existe en CRITERIOS y sus índices están en rango",
+   "titulo_en": "Content structure: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · todo criterio existe en CRITERIOS y sus índices están en rango",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · todo criterio existe en CRITERIOS y sus índices están en rango. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · todo criterio existe en CRITERIOS y sus índices están en rango. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u01_u08.test.ts",
+   "titulo_es": "los casos de licencia traen el uso en el estado inicial",
+   "titulo_en": "Content structure: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · los casos de licencia traen el uso en el estado inicial",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · los casos de licencia traen el uso en el estado inicial. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · los casos de licencia traen el uso en el estado inicial. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u01_u08.test.ts",
+   "titulo_es": "todos los textos visibles tienen español e inglés",
+   "titulo_en": "Content structure: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · todos los textos visibles tienen español e inglés",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · todos los textos visibles tienen español e inglés. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · todos los textos visibles tienen español e inglés. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u01_u08.test.ts",
+   "titulo_es": "los textos de los pasos son breves (≤ 450 caracteres en español)",
+   "titulo_en": "Content structure: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · los textos de los pasos son breves (≤ 450 caracteres en español)",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · los textos de los pasos son breves (≤ 450 caracteres en español). Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · los textos de los pasos son breves (≤ 450 caracteres en español). If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u01_u08.test.ts",
+   "titulo_es": "las mini-notaciones usan solo sonidos del subconjunto del PLAN",
+   "titulo_en": "Content structure: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · las mini-notaciones usan solo sonidos del subconjunto del PLAN",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · las mini-notaciones usan solo sonidos del subconjunto del PLAN. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · las mini-notaciones usan solo sonidos del subconjunto del PLAN. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u01_u08.test.ts",
+   "titulo_es": "las plataformas citadas existen en PLATAFORMAS",
+   "titulo_en": "Content structure: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · las plataformas citadas existen en PLATAFORMAS",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · las plataformas citadas existen en PLATAFORMAS. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · las plataformas citadas existen en PLATAFORMAS. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u01_u08.test.ts",
+   "titulo_es": "las escenas de licencias, tablas y redes son coherentes",
+   "titulo_en": "Content structure: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · las escenas de licencias, tablas y redes son coherentes",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · las escenas de licencias, tablas y redes son coherentes. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · las escenas de licencias, tablas y redes son coherentes. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u01_u08.test.ts",
+   "titulo_es": "los enlaces son https y el vocabulario tiene 5–8 términos",
+   "titulo_en": "Content structure: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · los enlaces son https y el vocabulario tiene 5–8 términos",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · los enlaces son https y el vocabulario tiene 5–8 términos. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: Semanas 1–8: estructura del contrato (tipos.ts y Temario_PPM.md) · los enlaces son https y el vocabulario tiene 5–8 términos. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u01_u08.test.ts",
+   "titulo_es": "cada ficha tiene su propio id, URL https y textos bilingües",
+   "titulo_en": "Content structure: Fichas de plataformas (plataformas.ts) · cada ficha tiene su propio id, URL https y textos bilingües",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: Fichas de plataformas (plataformas.ts) · cada ficha tiene su propio id, URL https y textos bilingües. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: Fichas de plataformas (plataformas.ts) · cada ficha tiene su propio id, URL https y textos bilingües. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u01_u08.test.ts",
+   "titulo_es": "los datos verificados en la investigación están en las fichas",
+   "titulo_en": "Content structure: Fichas de plataformas (plataformas.ts) · los datos verificados en la investigación están en las fichas",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: Fichas de plataformas (plataformas.ts) · los datos verificados en la investigación están en las fichas. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: Fichas de plataformas (plataformas.ts) · los datos verificados en la investigación están en las fichas. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "hay ocho unidades, de la semana 9 a la 16, en orden",
+   "titulo_en": "Content structure: Semanas 9–16 · estructura · hay ocho unidades, de la semana 9 a la 16, en orden",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: Semanas 9–16 · estructura · hay ocho unidades, de la semana 9 a la 16, en orden. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: Semanas 9–16 · estructura · hay ocho unidades, de la semana 9 a la 16, en orden. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "coincide con su fila del temario (id, unidad, herramienta)",
+   "titulo_en": "Content structure: u09 · semana 9 · coincide con su fila del temario (id, unidad, herramienta)",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u09 · semana 9 · coincide con su fila del temario (id, unidad, herramienta). Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u09 · semana 9 · coincide con su fila del temario (id, unidad, herramienta). If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "tiene título, resumen, RA y 3–5 objetivos bilingües",
+   "titulo_en": "Content structure: u09 · semana 9 · tiene título, resumen, RA y 3–5 objetivos bilingües",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u09 · semana 9 · tiene título, resumen, RA y 3–5 objetivos bilingües. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u09 · semana 9 · tiene título, resumen, RA y 3–5 objetivos bilingües. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "explica en 6–9 pasos, con textos de 2–4 frases y escenas válidas",
+   "titulo_en": "Content structure: u09 · semana 9 · explica en 6–9 pasos, con textos de 2–4 frases y escenas válidas",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u09 · semana 9 · explica en 6–9 pasos, con textos de 2–4 frases y escenas válidas. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u09 · semana 9 · explica en 6–9 pasos, con textos de 2–4 frases y escenas válidas. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "tiene práctica con plataforma externa y 4–8 pasos",
+   "titulo_en": "Content structure: u09 · semana 9 · tiene práctica con plataforma externa y 4–8 pasos",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u09 · semana 9 · tiene práctica con plataforma externa y 4–8 pasos. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u09 · semana 9 · tiene práctica con plataforma externa y 4–8 pasos. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "tiene 4–7 ejercicios con id uNN-eK único, criterios del catálogo y prueba explicada",
+   "titulo_en": "Content structure: u09 · semana 9 · tiene 4–7 ejercicios con id uNN-eK único, criterios del catálogo y prueba explicada",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u09 · semana 9 · tiene 4–7 ejercicios con id uNN-eK único, criterios del catálogo y prueba explicada. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u09 · semana 9 · tiene 4–7 ejercicios con id uNN-eK único, criterios del catálogo y prueba explicada. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "tiene producto, plataformas, vocabulario de 5–8 términos y enlaces https",
+   "titulo_en": "Content structure: u09 · semana 9 · tiene producto, plataformas, vocabulario de 5–8 términos y enlaces https",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u09 · semana 9 · tiene producto, plataformas, vocabulario de 5–8 términos y enlaces https. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u09 · semana 9 · tiene producto, plataformas, vocabulario de 5–8 términos y enlaces https. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "coincide con su fila del temario (id, unidad, herramienta)",
+   "titulo_en": "Content structure: u10 · semana 10 · coincide con su fila del temario (id, unidad, herramienta)",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u10 · semana 10 · coincide con su fila del temario (id, unidad, herramienta). Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u10 · semana 10 · coincide con su fila del temario (id, unidad, herramienta). If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "tiene título, resumen, RA y 3–5 objetivos bilingües",
+   "titulo_en": "Content structure: u10 · semana 10 · tiene título, resumen, RA y 3–5 objetivos bilingües",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u10 · semana 10 · tiene título, resumen, RA y 3–5 objetivos bilingües. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u10 · semana 10 · tiene título, resumen, RA y 3–5 objetivos bilingües. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "explica en 6–9 pasos, con textos de 2–4 frases y escenas válidas",
+   "titulo_en": "Content structure: u10 · semana 10 · explica en 6–9 pasos, con textos de 2–4 frases y escenas válidas",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u10 · semana 10 · explica en 6–9 pasos, con textos de 2–4 frases y escenas válidas. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u10 · semana 10 · explica en 6–9 pasos, con textos de 2–4 frases y escenas válidas. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "tiene práctica con plataforma externa y 4–8 pasos",
+   "titulo_en": "Content structure: u10 · semana 10 · tiene práctica con plataforma externa y 4–8 pasos",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u10 · semana 10 · tiene práctica con plataforma externa y 4–8 pasos. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u10 · semana 10 · tiene práctica con plataforma externa y 4–8 pasos. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "tiene 4–7 ejercicios con id uNN-eK único, criterios del catálogo y prueba explicada",
+   "titulo_en": "Content structure: u10 · semana 10 · tiene 4–7 ejercicios con id uNN-eK único, criterios del catálogo y prueba explicada",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u10 · semana 10 · tiene 4–7 ejercicios con id uNN-eK único, criterios del catálogo y prueba explicada. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u10 · semana 10 · tiene 4–7 ejercicios con id uNN-eK único, criterios del catálogo y prueba explicada. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "tiene producto, plataformas, vocabulario de 5–8 términos y enlaces https",
+   "titulo_en": "Content structure: u10 · semana 10 · tiene producto, plataformas, vocabulario de 5–8 términos y enlaces https",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u10 · semana 10 · tiene producto, plataformas, vocabulario de 5–8 términos y enlaces https. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u10 · semana 10 · tiene producto, plataformas, vocabulario de 5–8 términos y enlaces https. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "coincide con su fila del temario (id, unidad, herramienta)",
+   "titulo_en": "Content structure: u11 · semana 11 · coincide con su fila del temario (id, unidad, herramienta)",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u11 · semana 11 · coincide con su fila del temario (id, unidad, herramienta). Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u11 · semana 11 · coincide con su fila del temario (id, unidad, herramienta). If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "tiene título, resumen, RA y 3–5 objetivos bilingües",
+   "titulo_en": "Content structure: u11 · semana 11 · tiene título, resumen, RA y 3–5 objetivos bilingües",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u11 · semana 11 · tiene título, resumen, RA y 3–5 objetivos bilingües. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u11 · semana 11 · tiene título, resumen, RA y 3–5 objetivos bilingües. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "explica en 6–9 pasos, con textos de 2–4 frases y escenas válidas",
+   "titulo_en": "Content structure: u11 · semana 11 · explica en 6–9 pasos, con textos de 2–4 frases y escenas válidas",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u11 · semana 11 · explica en 6–9 pasos, con textos de 2–4 frases y escenas válidas. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u11 · semana 11 · explica en 6–9 pasos, con textos de 2–4 frases y escenas válidas. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "tiene práctica con plataforma externa y 4–8 pasos",
+   "titulo_en": "Content structure: u11 · semana 11 · tiene práctica con plataforma externa y 4–8 pasos",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u11 · semana 11 · tiene práctica con plataforma externa y 4–8 pasos. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u11 · semana 11 · tiene práctica con plataforma externa y 4–8 pasos. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "tiene 4–7 ejercicios con id uNN-eK único, criterios del catálogo y prueba explicada",
+   "titulo_en": "Content structure: u11 · semana 11 · tiene 4–7 ejercicios con id uNN-eK único, criterios del catálogo y prueba explicada",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u11 · semana 11 · tiene 4–7 ejercicios con id uNN-eK único, criterios del catálogo y prueba explicada. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u11 · semana 11 · tiene 4–7 ejercicios con id uNN-eK único, criterios del catálogo y prueba explicada. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "tiene producto, plataformas, vocabulario de 5–8 términos y enlaces https",
+   "titulo_en": "Content structure: u11 · semana 11 · tiene producto, plataformas, vocabulario de 5–8 términos y enlaces https",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u11 · semana 11 · tiene producto, plataformas, vocabulario de 5–8 términos y enlaces https. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u11 · semana 11 · tiene producto, plataformas, vocabulario de 5–8 términos y enlaces https. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "coincide con su fila del temario (id, unidad, herramienta)",
+   "titulo_en": "Content structure: u12 · semana 12 · coincide con su fila del temario (id, unidad, herramienta)",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u12 · semana 12 · coincide con su fila del temario (id, unidad, herramienta). Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u12 · semana 12 · coincide con su fila del temario (id, unidad, herramienta). If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "tiene título, resumen, RA y 3–5 objetivos bilingües",
+   "titulo_en": "Content structure: u12 · semana 12 · tiene título, resumen, RA y 3–5 objetivos bilingües",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u12 · semana 12 · tiene título, resumen, RA y 3–5 objetivos bilingües. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u12 · semana 12 · tiene título, resumen, RA y 3–5 objetivos bilingües. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "explica en 6–9 pasos, con textos de 2–4 frases y escenas válidas",
+   "titulo_en": "Content structure: u12 · semana 12 · explica en 6–9 pasos, con textos de 2–4 frases y escenas válidas",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u12 · semana 12 · explica en 6–9 pasos, con textos de 2–4 frases y escenas válidas. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u12 · semana 12 · explica en 6–9 pasos, con textos de 2–4 frases y escenas válidas. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "tiene práctica con plataforma externa y 4–8 pasos",
+   "titulo_en": "Content structure: u12 · semana 12 · tiene práctica con plataforma externa y 4–8 pasos",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u12 · semana 12 · tiene práctica con plataforma externa y 4–8 pasos. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u12 · semana 12 · tiene práctica con plataforma externa y 4–8 pasos. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "tiene 4–7 ejercicios con id uNN-eK único, criterios del catálogo y prueba explicada",
+   "titulo_en": "Content structure: u12 · semana 12 · tiene 4–7 ejercicios con id uNN-eK único, criterios del catálogo y prueba explicada",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u12 · semana 12 · tiene 4–7 ejercicios con id uNN-eK único, criterios del catálogo y prueba explicada. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u12 · semana 12 · tiene 4–7 ejercicios con id uNN-eK único, criterios del catálogo y prueba explicada. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "tiene producto, plataformas, vocabulario de 5–8 términos y enlaces https",
+   "titulo_en": "Content structure: u12 · semana 12 · tiene producto, plataformas, vocabulario de 5–8 términos y enlaces https",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u12 · semana 12 · tiene producto, plataformas, vocabulario de 5–8 términos y enlaces https. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u12 · semana 12 · tiene producto, plataformas, vocabulario de 5–8 términos y enlaces https. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "coincide con su fila del temario (id, unidad, herramienta)",
+   "titulo_en": "Content structure: u13 · semana 13 · coincide con su fila del temario (id, unidad, herramienta)",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u13 · semana 13 · coincide con su fila del temario (id, unidad, herramienta). Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u13 · semana 13 · coincide con su fila del temario (id, unidad, herramienta). If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "tiene título, resumen, RA y 3–5 objetivos bilingües",
+   "titulo_en": "Content structure: u13 · semana 13 · tiene título, resumen, RA y 3–5 objetivos bilingües",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u13 · semana 13 · tiene título, resumen, RA y 3–5 objetivos bilingües. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u13 · semana 13 · tiene título, resumen, RA y 3–5 objetivos bilingües. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "explica en 6–9 pasos, con textos de 2–4 frases y escenas válidas",
+   "titulo_en": "Content structure: u13 · semana 13 · explica en 6–9 pasos, con textos de 2–4 frases y escenas válidas",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u13 · semana 13 · explica en 6–9 pasos, con textos de 2–4 frases y escenas válidas. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u13 · semana 13 · explica en 6–9 pasos, con textos de 2–4 frases y escenas válidas. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "tiene práctica con plataforma externa y 4–8 pasos",
+   "titulo_en": "Content structure: u13 · semana 13 · tiene práctica con plataforma externa y 4–8 pasos",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u13 · semana 13 · tiene práctica con plataforma externa y 4–8 pasos. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u13 · semana 13 · tiene práctica con plataforma externa y 4–8 pasos. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "tiene 4–7 ejercicios con id uNN-eK único, criterios del catálogo y prueba explicada",
+   "titulo_en": "Content structure: u13 · semana 13 · tiene 4–7 ejercicios con id uNN-eK único, criterios del catálogo y prueba explicada",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u13 · semana 13 · tiene 4–7 ejercicios con id uNN-eK único, criterios del catálogo y prueba explicada. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u13 · semana 13 · tiene 4–7 ejercicios con id uNN-eK único, criterios del catálogo y prueba explicada. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "tiene producto, plataformas, vocabulario de 5–8 términos y enlaces https",
+   "titulo_en": "Content structure: u13 · semana 13 · tiene producto, plataformas, vocabulario de 5–8 términos y enlaces https",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u13 · semana 13 · tiene producto, plataformas, vocabulario de 5–8 términos y enlaces https. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u13 · semana 13 · tiene producto, plataformas, vocabulario de 5–8 términos y enlaces https. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "coincide con su fila del temario (id, unidad, herramienta)",
+   "titulo_en": "Content structure: u14 · semana 14 · coincide con su fila del temario (id, unidad, herramienta)",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u14 · semana 14 · coincide con su fila del temario (id, unidad, herramienta). Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u14 · semana 14 · coincide con su fila del temario (id, unidad, herramienta). If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "tiene título, resumen, RA y 3–5 objetivos bilingües",
+   "titulo_en": "Content structure: u14 · semana 14 · tiene título, resumen, RA y 3–5 objetivos bilingües",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u14 · semana 14 · tiene título, resumen, RA y 3–5 objetivos bilingües. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u14 · semana 14 · tiene título, resumen, RA y 3–5 objetivos bilingües. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "explica en 6–9 pasos, con textos de 2–4 frases y escenas válidas",
+   "titulo_en": "Content structure: u14 · semana 14 · explica en 6–9 pasos, con textos de 2–4 frases y escenas válidas",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u14 · semana 14 · explica en 6–9 pasos, con textos de 2–4 frases y escenas válidas. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u14 · semana 14 · explica en 6–9 pasos, con textos de 2–4 frases y escenas válidas. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "tiene práctica con plataforma externa y 4–8 pasos",
+   "titulo_en": "Content structure: u14 · semana 14 · tiene práctica con plataforma externa y 4–8 pasos",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u14 · semana 14 · tiene práctica con plataforma externa y 4–8 pasos. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u14 · semana 14 · tiene práctica con plataforma externa y 4–8 pasos. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "tiene 4–7 ejercicios con id uNN-eK único, criterios del catálogo y prueba explicada",
+   "titulo_en": "Content structure: u14 · semana 14 · tiene 4–7 ejercicios con id uNN-eK único, criterios del catálogo y prueba explicada",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u14 · semana 14 · tiene 4–7 ejercicios con id uNN-eK único, criterios del catálogo y prueba explicada. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u14 · semana 14 · tiene 4–7 ejercicios con id uNN-eK único, criterios del catálogo y prueba explicada. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "tiene producto, plataformas, vocabulario de 5–8 términos y enlaces https",
+   "titulo_en": "Content structure: u14 · semana 14 · tiene producto, plataformas, vocabulario de 5–8 términos y enlaces https",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u14 · semana 14 · tiene producto, plataformas, vocabulario de 5–8 términos y enlaces https. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u14 · semana 14 · tiene producto, plataformas, vocabulario de 5–8 términos y enlaces https. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "coincide con su fila del temario (id, unidad, herramienta)",
+   "titulo_en": "Content structure: u15 · semana 15 · coincide con su fila del temario (id, unidad, herramienta)",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u15 · semana 15 · coincide con su fila del temario (id, unidad, herramienta). Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u15 · semana 15 · coincide con su fila del temario (id, unidad, herramienta). If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "tiene título, resumen, RA y 3–5 objetivos bilingües",
+   "titulo_en": "Content structure: u15 · semana 15 · tiene título, resumen, RA y 3–5 objetivos bilingües",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u15 · semana 15 · tiene título, resumen, RA y 3–5 objetivos bilingües. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u15 · semana 15 · tiene título, resumen, RA y 3–5 objetivos bilingües. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "explica en 6–9 pasos, con textos de 2–4 frases y escenas válidas",
+   "titulo_en": "Content structure: u15 · semana 15 · explica en 6–9 pasos, con textos de 2–4 frases y escenas válidas",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u15 · semana 15 · explica en 6–9 pasos, con textos de 2–4 frases y escenas válidas. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u15 · semana 15 · explica en 6–9 pasos, con textos de 2–4 frases y escenas válidas. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "tiene práctica con plataforma externa y 4–8 pasos",
+   "titulo_en": "Content structure: u15 · semana 15 · tiene práctica con plataforma externa y 4–8 pasos",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u15 · semana 15 · tiene práctica con plataforma externa y 4–8 pasos. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u15 · semana 15 · tiene práctica con plataforma externa y 4–8 pasos. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "tiene 4–7 ejercicios con id uNN-eK único, criterios del catálogo y prueba explicada",
+   "titulo_en": "Content structure: u15 · semana 15 · tiene 4–7 ejercicios con id uNN-eK único, criterios del catálogo y prueba explicada",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u15 · semana 15 · tiene 4–7 ejercicios con id uNN-eK único, criterios del catálogo y prueba explicada. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u15 · semana 15 · tiene 4–7 ejercicios con id uNN-eK único, criterios del catálogo y prueba explicada. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "tiene producto, plataformas, vocabulario de 5–8 términos y enlaces https",
+   "titulo_en": "Content structure: u15 · semana 15 · tiene producto, plataformas, vocabulario de 5–8 términos y enlaces https",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u15 · semana 15 · tiene producto, plataformas, vocabulario de 5–8 términos y enlaces https. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u15 · semana 15 · tiene producto, plataformas, vocabulario de 5–8 términos y enlaces https. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "coincide con su fila del temario (id, unidad, herramienta)",
+   "titulo_en": "Content structure: u16 · semana 16 · coincide con su fila del temario (id, unidad, herramienta)",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u16 · semana 16 · coincide con su fila del temario (id, unidad, herramienta). Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u16 · semana 16 · coincide con su fila del temario (id, unidad, herramienta). If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "tiene título, resumen, RA y 3–5 objetivos bilingües",
+   "titulo_en": "Content structure: u16 · semana 16 · tiene título, resumen, RA y 3–5 objetivos bilingües",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u16 · semana 16 · tiene título, resumen, RA y 3–5 objetivos bilingües. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u16 · semana 16 · tiene título, resumen, RA y 3–5 objetivos bilingües. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "explica en 6–9 pasos, con textos de 2–4 frases y escenas válidas",
+   "titulo_en": "Content structure: u16 · semana 16 · explica en 6–9 pasos, con textos de 2–4 frases y escenas válidas",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u16 · semana 16 · explica en 6–9 pasos, con textos de 2–4 frases y escenas válidas. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u16 · semana 16 · explica en 6–9 pasos, con textos de 2–4 frases y escenas válidas. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "tiene práctica con plataforma externa y 4–8 pasos",
+   "titulo_en": "Content structure: u16 · semana 16 · tiene práctica con plataforma externa y 4–8 pasos",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u16 · semana 16 · tiene práctica con plataforma externa y 4–8 pasos. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u16 · semana 16 · tiene práctica con plataforma externa y 4–8 pasos. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "tiene 4–7 ejercicios con id uNN-eK único, criterios del catálogo y prueba explicada",
+   "titulo_en": "Content structure: u16 · semana 16 · tiene 4–7 ejercicios con id uNN-eK único, criterios del catálogo y prueba explicada",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u16 · semana 16 · tiene 4–7 ejercicios con id uNN-eK único, criterios del catálogo y prueba explicada. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u16 · semana 16 · tiene 4–7 ejercicios con id uNN-eK único, criterios del catálogo y prueba explicada. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "tiene producto, plataformas, vocabulario de 5–8 términos y enlaces https",
+   "titulo_en": "Content structure: u16 · semana 16 · tiene producto, plataformas, vocabulario de 5–8 términos y enlaces https",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: u16 · semana 16 · tiene producto, plataformas, vocabulario de 5–8 términos y enlaces https. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: u16 · semana 16 · tiene producto, plataformas, vocabulario de 5–8 términos y enlaces https. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "los ids de ejercicio son únicos en todas las semanas",
+   "titulo_en": "Content structure: Semanas 9–16 · estructura · los ids de ejercicio son únicos en todas las semanas",
+   "referencia": "Temario_PPM.md (semana, unidad, laboratorio) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || Temario_PPM.md (week, unit, lab) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: Semanas 9–16 · estructura · los ids de ejercicio son únicos en todas las semanas. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: Semanas 9–16 · estructura · los ids de ejercicio son únicos en todas las semanas. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  }
+ ]
+}

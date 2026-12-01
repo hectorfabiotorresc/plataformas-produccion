@@ -1,0 +1,1168 @@
+{
+ "fecha": "2026-12-01T18:43:32.954Z",
+ "total": 129,
+ "fallos": 0,
+ "pruebas": [
+  {
+   "grupo": "latencia",
+   "nombre": "presupuesto_a_mano",
+   "que": "1000 km de fibra, búfer de 128 muestras a 48 kHz, PCM, jitter de 4 ms e interfaz profesional suman 19,83 ms en un sentido",
+   "referencia": "Suma a mano: interfaz 2 × 0,5 = 1; búfer 2 × 128/48000 = 5,333; códec 0; acceso 2 × 1 = 2; propagación 1000 × 1,5 × 5 µs = 7,5; jitter 4 → 19,833 ms",
+   "porque": "Saber de dónde sale cada milisegundo permite decidir qué ajustar (búfer, red, interfaz) antes de ensayar",
+   "ok": true,
+   "comprobaciones": 9
+  },
+  {
+   "grupo": "latencia",
+   "nombre": "propagacion_5us_por_km",
+   "que": "La propagación es 5 µs por km de fibra multiplicados por 1,5 de ruta real: 2000 km → 15 ms, 0 km → 0 ms, y crece en línea recta",
+   "referencia": "Luz en fibra ≈ 200 000 km/s (índice de refracción ≈ 1,47) → 5 µs/km; factor de ruta 1,5 (las rutas no son líneas rectas)",
+   "porque": "Explica por qué tocar con alguien de otro continente nunca baja de cierto retraso, por buena que sea la conexión",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "latencia",
+   "nombre": "buffer_ida_y_vuelta_de_tarjeta",
+   "que": "Un búfer de 256 muestras a 44,1 kHz cuesta 11,61 ms (captura en un lado y reproducción en el otro); 64 muestras a 48 kHz, 2,67 ms",
+   "referencia": "Duración de un búfer = muestras / frecuencia; se cuentan dos (el del que toca y el del que escucha): 2 × 256/44100 = 11,61 ms",
+   "porque": "El tamaño de búfer de la interfaz es lo primero que se ajusta en Jamulus, JackTrip o SonoBus",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "latencia",
+   "nombre": "opus_suma_trama_y_anticipacion",
+   "que": "Con Opus el códec suma la trama más 2,5 ms de anticipación (trama de 10 ms → 12,5 ms; de 2,5 ms → 5 ms); PCM sin comprimir suma 0",
+   "referencia": "RFC 6716 (Opus): retraso algorítmico = tamaño de trama + 2,5 ms de anticipación del modo CELT",
+   "porque": "Comprimir ahorra ancho de banda pero cuesta milisegundos: por eso JackTrip usa PCM y Jamulus usa Opus con tramas cortas",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "latencia",
+   "nombre": "umbrales_chafe_gurevich",
+   "que": "El veredicto cambia exactamente en los umbrales: 25,00 ms = «junto», 25,01 = «dificil», 40,00 = «dificil», 40,01 = «imposible»",
+   "referencia": "Chafe y Gurevich (2004): el ensamble se mantiene hasta ≈ 25 ms de retraso en un sentido; Carôt y Werner (2007): por encima de ≈ 40 ms se desarma",
+   "porque": "Es la regla que el curso usa para decidir si una sesión en vivo es posible o conviene NINJAM",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "latencia",
+   "nombre": "distancia_maxima_junto",
+   "que": "La distancia máxima para tocar «junto» deja el total exactamente en 25 ms (1688,9 km con la configuración de 19,83 ms a 1000 km)",
+   "referencia": "Despeje: d = (25 − resto) / (1,5 × 0,005 ms/km), con resto = 12,333 ms → 1688,9 km",
+   "porque": "Responde la pregunta práctica del estudiante: ¿hasta qué ciudad puedo ensayar en vivo con mi equipo?",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "latencia",
+   "nombre": "acceso_por_tipo_de_red",
+   "que": "4G suma 48 ms más que la fibra (2 × 25 contra 2 × 1); cable 10 ms y wifi 8 ms en total de acceso",
+   "referencia": "Valores típicos de última milla por extremo: FTTH ≈ 1 ms, DOCSIS/DSL ≈ 5 ms, wifi ≈ 4 ms, LTE ≈ 25 ms",
+   "porque": "Muestra por qué se pide conectar el computador por cable a un router de fibra y no ensayar por datos móviles",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "latencia",
+   "nombre": "interfaz_ordenada",
+   "que": "La tarjeta interna cuesta más que una interfaz USB y esta más que una profesional (6 > 3 > 1 ms por las dos conversiones)",
+   "referencia": "Convertidor AD/DA más búfer de seguridad del controlador: interna ≈ 3 ms, USB ≈ 1,5 ms, profesional ≈ 0,5 ms por conversión",
+   "porque": "La interfaz de audio es una inversión que se nota en el ensayo en red",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "latencia",
+   "nombre": "casos_reales",
+   "que": "Bogotá–Medellín (≈ 240 km) con fibra e interfaz USB da «junto»; Bogotá–Madrid (≈ 8000 km) da «imposible» aunque todo lo demás sea perfecto",
+   "referencia": "Propagación 240 km = 1,8 ms; 8000 km = 60 ms (> 40 ms solo por la distancia)",
+   "porque": "Aterriza los números en distancias que el estudiante conoce",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "latencia",
+   "nombre": "errores_explicados",
+   "que": "Una red, interfaz o códec desconocidos, o valores negativos, dan un error que dice qué valores se admiten",
+   "referencia": "Contrato del PLAN: red fibra|cable|wifi|4g, interfaz interna|usb|pro, códec pcm|opus",
+   "porque": "La web muestra el error tal cual: debe orientar al estudiante en lugar de dar un número sin sentido",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "jitter",
+   "nombre": "determinista_por_semilla",
+   "que": "La simulación del búfer de jitter da exactamente el mismo resultado con la misma semilla y otro distinto con otra semilla",
+   "referencia": "PCG32 (O'Neill 2014) con semilla: la misma secuencia de números en cada ejecución, en nativo y en WebAssembly",
+   "porque": "El ejercicio de la semana 7 se corrige comparando con el núcleo: la simulación tiene que ser reproducible",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "jitter",
+   "nombre": "mas_buffer_menos_huecos",
+   "que": "Con la misma semilla, cada paquete más de búfer nunca da más huecos (0 a 8 paquetes), y el retraso que añade el búfer crece",
+   "referencia": "Un paquete con retraso extra x llega a tiempo si x ≤ B·P; al crecer B el conjunto de paquetes a tiempo solo puede crecer",
+   "porque": "Es el compromiso central del ensayo en red: más búfer = menos cortes pero más latencia",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "jitter",
+   "nombre": "red_perfecta_sin_huecos",
+   "que": "Sin jitter ni pérdida no hay huecos, ni siquiera con búfer 0",
+   "referencia": "Con retraso extra 0 cada paquete llega justo en su turno",
+   "porque": "Comprueba el caso límite: el búfer solo hace falta porque la red es irregular",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "jitter",
+   "nombre": "perdida_y_retraso_estadisticos",
+   "que": "Con 10 % de pérdida se pierde ≈ 10 % de los paquetes, el retraso extra medio ≈ jitter_ms y los tardíos siguen e^(−B·P/J)",
+   "referencia": "Ley de los grandes números con 112 500 paquetes; retraso exponencial de media J: P(x > B·P) = e^(−B·P/J)",
+   "porque": "Valida que el modelo de red se comporta como se explica en la animación de la semana 7",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "jitter",
+   "nombre": "cuenta_de_paquetes_y_errores",
+   "que": "10 s en paquetes de 2,5 ms son 4000 paquetes; paquete_ms o segundos ≤ 0 dan error",
+   "referencia": "paquetes = ⌊segundos × 1000 / paquete_ms⌋",
+   "porque": "Relaciona el tamaño del paquete con cuántos viajan por segundo (400 por segundo con 2,5 ms)",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "tempo",
+   "nombre": "baja_con_el_retraso",
+   "que": "El tempo final baja más cuanto mayor es el retraso: 15, 25, 40, 60, 80 y 100 ms dan bpm finales estrictamente decrecientes, todos < 120",
+   "referencia": "Chafe y Gurevich (2004) y Chafe, Cáceres y Gurevich (2010): por encima de ≈ 10 ms de retraso los dúos desaceleran, y más con más retraso",
+   "porque": "Es el fenómeno que el estudiante oye en la práctica «tocar con retraso»: no es falta de oído, es física",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "tempo",
+   "nombre": "formula_cerrada",
+   "que": "El modelo T(n+1) = T(n) + 0,03·(d − 10) da bpm_final = 60000 / (T0 + 4·compases·0,03·(d − 10)) para 120 bpm, 50 ms y 8 compases",
+   "referencia": "Suma de una progresión aritmética: 32 pulsos × 0,03 × 40 ms = 38,4 ms → 60000 / 538,4 = 111,44 bpm",
+   "porque": "Permite al estudiante calcular a mano el resultado del laboratorio",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "tempo",
+   "nombre": "anticipacion_y_umbral",
+   "que": "Con 10 ms el tempo no cambia; con 5 ms sube un poco; a 20 ms la deriva en 8 compases es menor del 3 % y a 60 ms mayor del 5 %",
+   "referencia": "Chafe et al. (2010): asincronía de anticipación ≈ 10 ms (con retrasos muy cortos se acelera); umbral de ≈ 25 ms de Chafe y Gurevich",
+   "porque": "Explica por qué se habla de un umbral: por debajo de 25 ms la deriva casi no se nota en una canción",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "tempo",
+   "nombre": "errores",
+   "que": "bpm ≤ 0, compases ≤ 0 o retraso negativo dan error",
+   "referencia": "Contrato de latencia.tempo",
+   "porque": "Evita curvas sin sentido en la gráfica de la web",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "ninjam",
+   "nombre": "intervalo_bpi_por_60_entre_bpm",
+   "que": "El intervalo de NINJAM dura BPI × 60 / BPM: 120 bpm y 16 BPI = 8 s; 93 bpm y 16 BPI = 10,32 s; 100 bpm y 32 BPI = 19,2 s",
+   "referencia": "Documentación de NINJAM (Cockos): cada intervalo tiene BPI pulsos al tempo BPM del servidor",
+   "porque": "En NINJAM se toca sobre lo que los demás tocaron un intervalo antes: hay que saber cuánto dura",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "ninjam",
+   "nombre": "compases_del_intervalo",
+   "que": "16 BPI en 4/4 son 4 compases; 12 BPI en 3/4 son 4 compases; 8 BPI en 4/4 son 2",
+   "referencia": "compases = BPI / pulsos por compás",
+   "porque": "Ayuda a elegir un BPI que coincida con la forma de la canción (frases de 4 u 8 compases)",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "mininotacion",
+   "nombre": "pasos_iguales",
+   "que": "«bd sd hh» reparte el ciclo en tres pasos iguales: 0, 1/3 y 2/3, cada uno de 1/3 de ciclo",
+   "referencia": "Strudel/Tidal: una secuencia de k pasos divide el ciclo en k partes iguales",
+   "porque": "Es la idea base de la mini-notación: el ciclo es fijo y los pasos se reparten",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "mininotacion",
+   "nombre": "repetir_y_subdividir",
+   "que": "«bd*2 [sd hh]» da 4 eventos: bd en 0 y 1/4 (el *2 repite dentro de su medio ciclo) y sd en 1/2, hh en 3/4",
+   "referencia": "strudel.cc: mini('bd*2 [sd hh]') → bd 0–¼, bd ¼–½, sd ½–¾, hh ¾–1",
+   "porque": "Combinar * y [ ] es lo que más se usa para escribir ritmos de batería",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "mininotacion",
+   "nombre": "silencios",
+   "que": "«bd ~ sd ~» suena en 0 y 1/2; los «~» ocupan su paso sin sonar",
+   "referencia": "Strudel: «~» es un paso de silencio",
+   "porque": "El silencio es parte del ritmo: el patrón de rock básico es «bd ~ sd ~»",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "mininotacion",
+   "nombre": "grupo_ocupa_un_paso",
+   "que": "«[bd sd] hh» pone bd y sd en la primera mitad (0 y 1/4) y hh en 1/2",
+   "referencia": "Strudel: [ ] agrupa pasos que juntos ocupan un paso",
+   "porque": "Permite escribir semicorcheas dentro de un compás de negras",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "mininotacion",
+   "nombre": "fracciones_exactas",
+   "que": "«bd*3» da 0, 1/3 y 2/3 exactos, y «bd*3*3» 9 eventos en k/9 cuyas duraciones suman exactamente 1 ciclo",
+   "referencia": "Aritmética de fracciones con enteros de 64 bits (como las Fraction de Strudel)",
+   "porque": "Con números de coma flotante 1/3 no es exacto y los eventos se correrían al encadenar ciclos",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "mininotacion",
+   "nombre": "ralentizar",
+   "que": "«bd/2» suena un ciclo sí y otro no (evento de 0 a 2); «[bd sd]/2» da bd en el ciclo 0 y sd en el 1",
+   "referencia": "Strudel: /n = slow(n); se informa el evento en el ciclo donde empieza (hasOnset)",
+   "porque": "Sirve para partes que duran más de un ciclo, como un acorde de dos compases",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "mininotacion",
+   "nombre": "alternar_por_ciclo",
+   "que": "«<bd sd cp>» toca bd, sd, cp y vuelve a bd en los ciclos 0 a 3",
+   "referencia": "Strudel: < > es slowcat: un elemento por ciclo",
+   "porque": "Es la forma de variar un patrón de un compás a otro sin escribirlo entero",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "mininotacion",
+   "nombre": "alternar_dentro_de_secuencia",
+   "que": "«bd <sd cp>» da bd sd en el ciclo 0 y bd cp en el ciclo 1",
+   "referencia": "Strudel: el < > dentro de un paso avanza un elemento por ciclo del patrón completo",
+   "porque": "Es el uso típico: un golpe fijo y otro que cambia en cada compás",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "mininotacion",
+   "nombre": "alternancia_anidada",
+   "que": "«<a <b c>>» da a b a c: la alternancia interna avanza solo cuando le toca sonar",
+   "referencia": "Strudel (slowcat): el elemento i ve el ciclo ⌊c/k⌋; así la interna avanza cada 2 ciclos",
+   "porque": "Comprueba la regla más sutil de Strudel; si fallara, los patrones de varios compases sonarían distinto que en strudel.cc",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "mininotacion",
+   "nombre": "alternancia_acelerada",
+   "que": "«<bd sd>*2» toca los dos elementos en cada ciclo (bd en 0, sd en 1/2), igual que «bd sd»",
+   "referencia": "Strudel: fast(2, slowcat(bd, sd)) recorre dos ciclos internos por ciclo",
+   "porque": "Muestra que * se aplica sobre el tiempo, no sobre la lista",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "mininotacion",
+   "nombre": "capas",
+   "que": "«[bd, hh hh]» suena bd y hh juntos en 0 y otro hh en 1/2; «bd*2, hh*3» da 5 eventos (dos capas con distinta división)",
+   "referencia": "Strudel: la coma dentro de [ ] (o en el nivel superior) apila patrones (stack)",
+   "porque": "Las capas permiten polirritmos como 2 contra 3",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "mininotacion",
+   "nombre": "ejemplo_de_strudel",
+   "que": "El ritmo de la introducción de Strudel «bd*2, ~ cp, hh*4» da 7 eventos por ciclo en 0, 0, 1/4, 1/2, 1/2, 1/2, 3/4",
+   "referencia": "Tutorial de strudel.cc (primeros sonidos): bombo en 1 y 3, palmas en 2 y 4 (medio ciclo), platillo en negras",
+   "porque": "Es lo primero que el estudiante escribe en strudel.cc; el laboratorio debe darle lo mismo",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "mininotacion",
+   "nombre": "replicar_con_exclamacion",
+   "que": "«bd!3 sd» son 4 pasos (bd bd bd sd) y «bd ! sd» son 3 (bd bd sd)",
+   "referencia": "Strudel: !n replica el paso n veces como pasos nuevos; «!» suelto repite el anterior",
+   "porque": "Distinto de *: ! agrega pasos y cambia la división del ciclo",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "mininotacion",
+   "nombre": "variante_de_muestra",
+   "que": "«bd:3 sd sine:7» conserva el número de variante (3 y 7) en cada evento",
+   "referencia": "Strudel: «:n» elige la muestra n del banco (en los sintetizadores, la nota)",
+   "porque": "Cambiar de muestra sin cambiar el ritmo es parte del trabajo con bancos de sonidos",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "mininotacion",
+   "nombre": "factor_decimal",
+   "que": "«bd*1.5» da eventos en 0 y 2/3 en el ciclo 0, y en 4/3 en el ciclo 1 (un evento cada 2/3 de ciclo)",
+   "referencia": "Strudel: fast(1.5): el patrón de 1 evento por ciclo pasa a 1,5 por ciclo",
+   "porque": "Muestra que los factores no enteros producen ritmos que cruzan la barra de compás",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "mininotacion",
+   "nombre": "grupo_repetido_equivale",
+   "que": "«[bd sd]*2» da los mismos eventos que «bd sd bd sd»",
+   "referencia": "Equivalencia de Strudel: fast(2, [a b]) = a b a b",
+   "porque": "El estudiante puede escribir el mismo ritmo de dos formas y el corrector debe aceptarlas",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "mininotacion",
+   "nombre": "azar_reproducible",
+   "que": "«hh*16?» quita ≈ la mitad de los golpes (128 ± 24 de 256 en 16 ciclos), igual con la misma semilla y distinto con otra",
+   "referencia": "Strudel: «?» = degradeBy(0.5); aquí con PCG32 sembrado por (semilla, «?», comienzo exacto del evento)",
+   "porque": "El azar musical tiene que poder repetirse para corregir un ejercicio y para renderizar el mismo video",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "mininotacion",
+   "nombre": "azar_con_probabilidad",
+   "que": "«hh*16?0.25» quita ≈ un cuarto de los golpes (192 ± 24 de 256) y «hh*16?0» no quita ninguno",
+   "referencia": "Strudel: «?0.25» = degradeBy(0.25)",
+   "porque": "Controlar cuánta variación aleatoria se agrega",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "mininotacion",
+   "nombre": "sonidos_y_operadores",
+   "que": "«<bd [bd bd]> [~ sd]*2, hh*3? cp:2!2 lt/2» informa los sonidos bd sd hh cp lt y los operadores <> [] ~ * , ? : ! /",
+   "referencia": "Contrato de patron.analizar (PLAN): sonidos distintos y operadores usados, en orden de aparición",
+   "porque": "Los criterios patron_sonidos y patron_operadores de los ejercicios se corrigen con estas listas",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "mininotacion",
+   "nombre": "cantidad_de_eventos",
+   "que": "«hh*8» en 4 ciclos son 32 eventos; «bd*1000» da 1000 eventos en un ciclo",
+   "referencia": "8 por ciclo × 4 ciclos",
+   "porque": "El criterio patron_eventos cuenta eventos en los ciclos pedidos",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "mininotacion",
+   "nombre": "distinto_por_ciclo",
+   "que": "«bd <sd [sd sd]>» cambia entre el ciclo 0 y el 1, y «bd sd» no",
+   "referencia": "Comparación de los eventos de cada ciclo desplazados al ciclo 0",
+   "porque": "El criterio patron_distinto_por_ciclo pide variación entre compases",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "mininotacion",
+   "nombre": "error_sin_cerrar",
+   "que": "«bd [sd» y «bd <sd» dan un error que dice qué falta cerrar, en español e inglés, con la posición",
+   "referencia": "Mensajes bilingües del analizador ({es, en, posicion})",
+   "porque": "Un buen mensaje de error enseña: el estudiante sabe qué corregir sin adivinar",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "mininotacion",
+   "nombre": "error_sobra_cierre",
+   "que": "«bd sd]» y «bd>» dicen que sobra el cierre",
+   "referencia": "Analizador: un ] o > sin su apertura",
+   "porque": "Error frecuente al editar a mano",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "mininotacion",
+   "nombre": "error_numeros",
+   "que": "«bd*» pide un número, «bd/0» no divide entre 0, «bd*0» explica que el factor debe ser mayor que 0 y «bd*<2 3>» dice que ese uso no se admite",
+   "referencia": "Analizador: los factores de * y / son números positivos",
+   "porque": "Cada caso tiene su propia explicación en lugar de un «error de sintaxis» genérico",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "mininotacion",
+   "nombre": "error_caracteres_y_vacios",
+   "que": "Un carácter extraño («$», «|»), un patrón vacío, un grupo vacío «[ ]», «bd:» sin número, un «!» al principio o «bd[sd]» sin espacio dan su error",
+   "referencia": "Analizador del subconjunto del curso (sin | ni { } ni @)",
+   "porque": "Indica qué parte de la mini-notación de Strudel no está en el laboratorio (y se prueba en strudel.cc)",
+   "ok": true,
+   "comprobaciones": 7
+  },
+  {
+   "grupo": "mininotacion",
+   "nombre": "error_posicion_y_bilingue",
+   "que": "En «bd sd ]» el error está en la posición 6 y los textos en español e inglés son distintos y no vacíos",
+   "referencia": "Contrato: error.es, error.en y error.posicion (índice del carácter)",
+   "porque": "La web subraya el carácter del error y muestra el mensaje en el idioma elegido",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "mininotacion",
+   "nombre": "limites",
+   "que": "70 corchetes anidados dan «demasiado anidado» y «bd*10000*10000» (10⁸ eventos) da desborde en lugar de colgar la página",
+   "referencia": "Límites del analizador: 64 niveles y 50 000 eventos por consulta",
+   "porque": "Un estudiante puede escribir cualquier cosa: la página no debe congelarse",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "sintesis",
+   "nombre": "bateria_completa",
+   "que": "Los 10 sonidos de batería (bd sd hh oh cp rim lt mt ht cr) dan muestras finitas, no silenciosas (RMS > −45 dBFS), sin recortar (pico ≤ 1) y que terminan (silencio después de su duración)",
+   "referencia": "Nombres de los bancos de Strudel/Tidal (TR-808/909); duraciones de sintesis.hpp (bd 0,6 s … cr 1,8 s)",
+   "porque": "El laboratorio de patrones suena con estos golpes: ninguno puede faltar, saturar ni quedar sonando",
+   "ok": true,
+   "comprobaciones": 10
+  },
+  {
+   "grupo": "sintesis",
+   "nombre": "bombo_grave_platillo_agudo",
+   "que": "El bombo termina en ≈ 50 Hz (40–70 Hz por cruces por cero) y el platillo cerrado cruza por cero más de 3000 veces por segundo",
+   "referencia": "Bombo 808: seno con barrido de 150 a 50 Hz; platillos: metal de seis cuadradas y ruido por un pasa altos de 7,5 kHz",
+   "porque": "Cada golpe ocupa su lugar en el espectro: es la base de una mezcla de batería clara",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "sintesis",
+   "nombre": "variante_transpone_golpe",
+   "que": "En la batería, «:n» transpone el golpe n semitonos: lt:12 suena una octava más aguda que lt (razón 2 ± 3 %)",
+   "referencia": "Decisión del núcleo (sin bancos de muestras): variante = transposición; 2^(12/12) = 2",
+   "porque": "Permite variar un sonido con la misma notación que se usa en strudel.cc",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "sintesis",
+   "nombre": "nota_de_los_sintetizadores",
+   "que": "«sine:7» suena en Sol4 (392,0 Hz) y «sine» en Do4 (261,6 Hz), ±0,5 %",
+   "referencia": "n semitonos sobre Do4: f = 440 · 2^((60 + n − 69)/12)",
+   "porque": "Los sintetizadores del laboratorio tocan melodías con la misma notación de variantes",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "sintesis",
+   "nombre": "render_patron_duracion_y_pico",
+   "que": "«bd*2 [sd hh]» con 4 ciclos a 0,5 cps dura 4/0,5 + 1 = 9 s, tiene 16 eventos y su pico queda en −1 dBFS o menos",
+   "referencia": "duración = ciclos / cps + 1 s de cola; ajuste de pico a 0,891 (−1 dBFS) sin distorsión",
+   "porque": "El audio del laboratorio y de los videos debe durar lo esperado y no recortar",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "sintesis",
+   "nombre": "render_determinista",
+   "que": "El mismo patrón da la misma huella de audio dos veces; con «?» la semilla cambia el audio",
+   "referencia": "Huella FNV-1a de los bits de las muestras; ruido y azar con PCG32 sembrado",
+   "porque": "Los videos y las correcciones necesitan audio reproducible",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "sintesis",
+   "nombre": "sonidos_desconocidos",
+   "que": "Un nombre que no es de la batería ni sintetizador (p. ej. «piano») suena como un bip corto y se informa en «desconocidos»",
+   "referencia": "Strudel admite cualquier nombre de muestra; el laboratorio solo tiene síntesis propia",
+   "porque": "El estudiante se entera de que ese sonido existe en strudel.cc pero no en el laboratorio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "sintesis",
+   "nombre": "seno_frecuencia_y_rms",
+   "que": "Un seno de 440 Hz cruza por cero 440 veces por segundo (±0,1 %) y su RMS es pico/√2 (±0,5 %)",
+   "referencia": "Seno: valor eficaz = amplitud / √2",
+   "porque": "Referencia básica de los osciladores (os.osc de Faust)",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "sintesis",
+   "nombre": "formas_de_onda",
+   "que": "Sierra y triángulo tienen RMS/pico ≈ 1/√3 (0,577) y la cuadrada ≈ 1 (±0,06), todas con media ≈ 0",
+   "referencia": "Valor eficaz de las formas ideales: sierra y triángulo A/√3, cuadrada A",
+   "porque": "Comprueba que cada forma de onda es la que dice ser (os.sawtooth, os.square, os.triangle)",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "sintesis",
+   "nombre": "polyblep_menos_aliasing",
+   "que": "La sierra con PolyBLEP de 3520 Hz tiene menos energía en la diferencia entre muestras (agudos) que una sierra ingenua",
+   "referencia": "Välimäki y Huovilainen (2007): PolyBLEP suaviza el salto y reduce el aliasing",
+   "porque": "Los osciladores sin aliasing suenan limpios en notas agudas",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "sintesis",
+   "nombre": "ruido_determinista",
+   "que": "El ruido es determinista por semilla, de media ≈ 0 y RMS/pico ≈ 1/√3 (ruido uniforme)",
+   "referencia": "PCG32 uniforme en [−1, 1): valor eficaz 1/√3",
+   "porque": "no.noise de Faust equivale a esto; la semilla hace reproducible el ejemplo",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "sintesis",
+   "nombre": "filtro_pasa_bajos_y_resonancia",
+   "que": "El filtro TPT a fc con Q = 0,707 deja pasar un seno de fc a −3 dB (×0,707 ± 2 %) y con Q = 10 lo amplifica ×10 (±5 %)",
+   "referencia": "Filtro de variable de estado de 2.º orden (Zavalishin): |H(fc)| = Q en la salida pasa bajos",
+   "porque": "La resonancia es el «carácter» del filtro de un sintetizador (fi.resonlp de Faust)",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "sintesis",
+   "nombre": "filtro_quita_agudos",
+   "que": "Una sierra de 220 Hz por un pasa bajos de 500 Hz pierde más del 80 % de su energía de agudos (diferencia entre muestras)",
+   "referencia": "Pasa bajos de 12 dB/octava: los armónicos sobre 500 Hz bajan mucho",
+   "porque": "Abrir y cerrar el filtro es el gesto más común de la síntesis sustractiva",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "sintesis",
+   "nombre": "adsr_forma",
+   "que": "La ADSR (0,1; 0,2; 0,5; 0,3) vale 0 al empezar, 1 al terminar el ataque, 0,5 en el sostenido, y baja en línea recta a 0 en 0,3 s al soltar",
+   "referencia": "Envolvente lineal ADSR (en.adsr de Faust): ataque, caída, nivel de sostenido, liberación",
+   "porque": "Dar forma a cada nota es lo que diferencia un pad de un pluck",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "sintesis",
+   "nombre": "lfo_volumen",
+   "que": "Un LFO de 4 Hz al volumen con cantidad 0,5 hace que la envolvente oscile entre ≈ 50 % y 100 % del máximo",
+   "referencia": "Modulación de amplitud: g = 1 − c·(½ − ½·sen) va de 1 − c a 1",
+   "porque": "El trémolo y el «sidechain» de los ejemplos de Faust son esto",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "sintesis",
+   "nombre": "lfo_tono_y_filtro",
+   "que": "Un LFO al tono (±1 semitono) cambia el audio respecto del mismo sonido sin LFO y la frecuencia media sigue cerca de la nominal (±2 %); al filtro también da audio finito",
+   "referencia": "Vibrato: f(t) = f0 · 2^(c·sen/12); LFO al filtro: fc · 2^(c·sen) octavas",
+   "porque": "Dos modulaciones típicas de los ejemplos de Faust de la semana 13",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "sintesis",
+   "nombre": "notas_y_errores",
+   "que": "Con «notas» suenan varias notas en sus tiempos (silencio antes de la primera en 0,5 s) y una fuente desconocida da error",
+   "referencia": "Contrato de sintesis.render: notas [{t, f, d}] y fuente seno|sierra|cuadrada|triangulo|ruido",
+   "porque": "Permite tocar una melodía corta en el ejemplo de Faust equivalente",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "sintesis",
+   "nombre": "clic_de_metronomo",
+   "que": "El clic normal es de 1 kHz y el acento de 2 kHz (por cruces por cero en los primeros 20 ms)",
+   "referencia": "Metrónomo con acento en el primer pulso del compás",
+   "porque": "El clic es la referencia de tiempo de las demos de ensayo y de la prueba de golpes",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "demos",
+   "nombre": "ensayo_retraso_en_el_canal_derecho",
+   "que": "demo.ensayo con 60 ms: es estéreo, la izquierda empieza en la muestra 0 y la derecha (el compañero) 60 ms después (2880 muestras ± 5)",
+   "referencia": "Construcción de la demo: la parte del compañero se suma al canal derecho desplazada retraso_ms",
+   "porque": "Es el audio que hace OÍR la latencia en la semana 6",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "demos",
+   "nombre": "ensayo_duracion_y_semilla",
+   "que": "demo.ensayo dura compases × 4 pulsos + 1 s + el retraso, no recorta, y la semilla cambia las notas del bajo",
+   "referencia": "100 bpm, 4 compases, 30 ms: 9,6 + 1 + 0,03 = 10,63 s",
+   "porque": "La duración exacta permite montar la demo en los videos",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "demos",
+   "nombre": "ninjam_un_intervalo_despues",
+   "que": "demo.ninjam (120 bpm, BPI 8, 3 intervalos): mi loop suena desde el primer intervalo; el del compañero, silencio en el primero y sonido en el segundo",
+   "referencia": "NINJAM: en el intervalo k se oye lo que el otro tocó en el k−1; intervalo = 8 × 60 / 120 = 4 s",
+   "porque": "Hace oír por qué NINJAM no tiene problema de latencia: todo llega un intervalo tarde, pero a tiempo",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "wav",
+   "nombre": "ida_y_vuelta",
+   "que": "Escribir y volver a leer un WAV estéreo es exacto en coma flotante de 32 bits y queda a menos de 1 LSB en 16 y 24 bits",
+   "referencia": "Formato RIFF/WAVE; cuantización k / 2^(N−1)",
+   "porque": "La plataforma lee lo que el estudiante exporta de openDAW o Wavacity y entrega WAV para los videos",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "wav",
+   "nombre": "cabecera_y_errores",
+   "que": "Un WAV PCM de 16 bits mono de 1000 muestras ocupa 44 + 2000 bytes; un archivo que no es RIFF da un error explicado",
+   "referencia": "Cabecera canónica RIFF (12) + fmt (24) + data (8) = 44 bytes",
+   "porque": "Detectar archivos dañados o en otro formato (MP3 renombrado) antes de corregir una entrega",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "matematica",
+   "nombre": "seno_y_coseno",
+   "que": "El seno y el coseno propios difieren de std::sin y std::cos menos de 2·10⁻¹⁵ entre −1000 y 1000 rad",
+   "referencia": "Reducción de Cody y Waite con π/2 en tres partes y series de Taylor hasta el grado 17–18 en [−π/4, π/4]",
+   "porque": "Con funciones propias el audio es idéntico bit a bit en nativo y en el navegador (huellas iguales)",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "matematica",
+   "nombre": "exponencial_y_logaritmo",
+   "que": "exp, ln y log10 propios tienen error relativo < 4·10⁻¹⁶ (≈ 2 ulp) frente a la biblioteca estándar en rangos amplios",
+   "referencia": "exp: x = k·ln2 + r, Taylor de grado 14 y escala exacta 2^k; ln: frexp y serie atanh",
+   "porque": "dB, LUFS y frecuencias de notas dependen de exp y log",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "matematica",
+   "nombre": "potencia_y_decibelios",
+   "que": "pot(2, 1/12)^12 = 2 (±1e-14), dbAGanancia(−6,0206) = 0,5 y notaAHz(69) = 440, notaAHz(60) = 261,6256 Hz",
+   "referencia": "2^(1/12) es el semitono temperado; 20·log10(0,5) = −6,0206 dB; La4 = 440 Hz",
+   "porque": "Conversiones que se usan en todo el curso (semitonos, dB, notas)",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "matematica",
+   "nombre": "pcg32_referencia",
+   "que": "PCG32 con semilla 42 y secuencia 54 da 0xa15c02b7 0x7b47f409 0xba1d3330 0x83d2f293 0xbfa4784b 0xcbed606e",
+   "referencia": "Salida publicada del programa pcg32-demo de la biblioteca de referencia de M. O'Neill (pcg-random.org)",
+   "porque": "Garantiza que el generador es el PCG32 auténtico, igual en PM, en PPM, en nativo y en wasm",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "sonoridad",
+   "nombre": "ponderacion_k_48k",
+   "que": "Los filtros K derivados por transformación bilineal reproducen los coeficientes publicados para 48 kHz y su ganancia en 997 Hz es +0,691 dB",
+   "referencia": "ITU-R BS.1770-4, tablas 1 y 2, y la constante −0,691 de la fórmula de sonoridad",
+   "porque": "La ponderación K imita cómo oímos; es la base de todos los medidores LUFS de las plataformas de streaming",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "sonoridad",
+   "nombre": "ebu3341_caso1",
+   "que": "Un seno de 1 kHz a −23 dBFS en los dos canales mide −23,0 LUFS integrados, de corto plazo y momentáneos",
+   "referencia": "EBU Tech 3341, caso 1: −23,0 ±0,1 LUFS",
+   "porque": "−23 LUFS es la referencia de EBU R128: si el medidor no da esto, ningún número que muestre es confiable",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "sonoridad",
+   "nombre": "ebu3341_caso2",
+   "que": "El mismo seno a −33 dBFS mide −33,0 LUFS, y a −20 dBFS, −20,0 LUFS (10 dB de señal = 10 LU)",
+   "referencia": "EBU Tech 3341, caso 2 (−33,0 ±0,1); linealidad de la escala en dB",
+   "porque": "Comprueba que subir 3 dB en la mezcla sube 3 LU en el medidor",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "sonoridad",
+   "nombre": "ebu3341_caso3_puerta_relativa",
+   "que": "10 s a −36, 60 s a −23 y 10 s a −36 dBFS dan −23,0 LUFS: la puerta relativa descarta los tramos suaves",
+   "referencia": "EBU Tech 3341, caso 3; BS.1770-4: puerta relativa 10 LU por debajo",
+   "porque": "Las intros y finales suaves no bajan la sonoridad del tema completo",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "sonoridad",
+   "nombre": "ebu3341_caso4_puerta_absoluta",
+   "que": "−72, −36, −23, −36 y −72 dBFS (10, 10, 60, 10, 10 s) dan −23,0 LUFS: la puerta absoluta de −70 LUFS ignora lo casi inaudible",
+   "referencia": "EBU Tech 3341, caso 4",
+   "porque": "El ruido de fondo y los silencios no cuentan",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "sonoridad",
+   "nombre": "ebu3341_caso5",
+   "que": "20 s a −26, 20,1 s a −20 y 20 s a −26 dBFS dan −23,0 LUFS (promedio de energía, no de dB)",
+   "referencia": "EBU Tech 3341, caso 5",
+   "porque": "Un tramo fuerte pesa más que uno suave de la misma duración",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "sonoridad",
+   "nombre": "un_canal_a_0dbfs",
+   "que": "Un seno de 997 Hz a 0 dBFS solo en el canal izquierdo mide −3,01 LUFS",
+   "referencia": "ITU-R BS.1770-4: seno de 1 kHz a 0 dBFS en un canal → −3,01 LKFS",
+   "porque": "Una pista a un lado pesa la mitad de energía que en los dos",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "sonoridad",
+   "nombre": "caso1_a_44100",
+   "que": "El caso 1 de EBU también da −23,0 LUFS a 44,1 kHz",
+   "referencia": "EBU Tech 3341 con los filtros derivados para 44,1 kHz",
+   "porque": "Casi todo lo que se exporta para streaming está a 44,1 kHz",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "sonoridad",
+   "nombre": "silencio_y_rms",
+   "que": "El silencio mide «sin señal» (−∞, null en JSON); un seno de 0 dBFS tiene RMS −3,01 dB y uno de 0,5 de pico, −9,03 dB",
+   "referencia": "Puerta absoluta; RMS de un seno = pico/√2",
+   "porque": "El medidor no debe mostrar números absurdos con una pista muda",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "pico_real",
+   "nombre": "entre_muestras",
+   "que": "Un seno de fs/4 con fase de 45° tiene pico de muestra −3,01 dBFS pero pico real 0 dBTP (±0,1)",
+   "referencia": "ITU-R BS.1770-4, anexo 2 (sobremuestreo ×4): las muestras valen ±0,7071 y la onda pasa por ±1 entre ellas",
+   "porque": "Un máster puede no recortar en las muestras y aun así distorsionar al convertirse o al pasar a MP3/AAC",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "pico_real",
+   "nombre": "nunca_menor_que_el_de_muestra",
+   "que": "En 20 señales de ruido y música el pico real es siempre ≥ el pico de muestra; en un seno grave (100 Hz) son iguales (±0,01 dB)",
+   "referencia": "La fase 0 del interpolador reproduce las muestras; en señales lentas no hay picos entre muestras",
+   "porque": "Muestra cuándo importa el pico real: en señales con mucho contenido agudo",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "alinear",
+   "nombre": "ruido_desfase_exacto",
+   "que": "Ruido blanco retrasado 480 muestras (10 ms) se alinea exactamente: desfase +480, 10 ms, correlación > 0,99",
+   "referencia": "Correlación cruzada normalizada r(k) = Σ a[n]·b[n+k] / √(Σa²·Σb²) por FFT; el máximo está en el retraso verdadero",
+   "porque": "Stems grabados por separado en sesiones remotas llegan corridos: hay que alinearlos antes de mezclar",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "alinear",
+   "nombre": "adelantado_negativo",
+   "que": "Si el segundo audio va 1234 muestras ANTES que el primero, el desfase es −1234",
+   "referencia": "Convención: desfase > 0 = el segundo llega tarde; < 0 = llega antes",
+   "porque": "Indica hacia qué lado mover el stem en la DAW",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "alinear",
+   "nombre": "musica_con_ruido",
+   "que": "Una señal musical (batería y bajo al azar) retrasada 3317 muestras se recupera exacta, también con ruido añadido a −10 dB",
+   "referencia": "Correlación cruzada: el pico verdadero domina aunque el ritmo se repita, si la señal no es estrictamente periódica",
+   "porque": "Los stems reales tienen ruido de sala y diferencias de toma",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "alinear",
+   "nombre": "polaridad_invertida",
+   "que": "Si el segundo audio está invertido de polaridad y retrasado 100 muestras, se encuentra el desfase y la correlación es negativa (< −0,99)",
+   "referencia": "Se busca el máximo de |r(k)|; el signo indica la polaridad",
+   "porque": "Un micrófono con el cable o el preamplificador invertido cancela graves al sumar: hay que detectarlo",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "alinear",
+   "nombre": "ventana_y_errores",
+   "que": "La ventana es ±2 s (96 000 muestras a 48 kHz); frecuencias distintas o un audio en silencio dan error",
+   "referencia": "Contrato de medir.alinear: ventana máxima ±2 s",
+   "porque": "Un desfase mayor de 2 s ya no es latencia sino un error de edición",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "alinear",
+   "nombre": "corregir_deja_cero",
+   "que": "Después de desplazar el segundo audio el desfase encontrado, volver a alinear da 0",
+   "referencia": "desplazar(b, d) adelanta b d muestras",
+   "porque": "La herramienta «alinear» corrige el stem y lo verifica",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "normalizar",
+   "nombre": "subir_a_menos_14",
+   "que": "Un audio a ≈ −30 LUFS se lleva a −14 LUFS (±0,1 LU) con el pico real por debajo de −1 dBTP",
+   "referencia": "Objetivo de sonoridad de Spotify/YouTube (−14 LUFS) y techo recomendado de −1 dBTP (AES TD1004)",
+   "porque": "Es lo que se pide en la semana 15 antes de publicar: sonoridad pareja sin distorsión en el códec",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "normalizar",
+   "nombre": "limitador_a_menos_9",
+   "que": "Una batería llevada a −9 LUFS necesita el limitador: llega a −9 ±0,1 LUFS, pico real ≤ −1 dBTP y informa cuánto limitó",
+   "referencia": "Limitador de pico real sin latencia (mínimo y media en ±1,5 ms, recuperación de 50 ms) e iteración de la ganancia",
+   "porque": "Muestra el costo de la «guerra de la sonoridad»: para sonar más fuerte hay que aplastar los picos",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "normalizar",
+   "nombre": "bajar_sin_limitar",
+   "que": "Bajar un audio fuerte a −23 LUFS no usa el limitador y la ganancia es la diferencia exacta (±0,05 dB) que lleva al objetivo (±0,05 LU)",
+   "referencia": "Normalización estática: g = objetivo − medido",
+   "porque": "Para radio y TV (EBU R128) se baja la sonoridad: solo cambia el volumen",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "normalizar",
+   "nombre": "estereo_conserva_balance",
+   "que": "Normalizar un audio estéreo sin limitar conserva la relación entre canales (diferencia de RMS igual ±0,01 dB)",
+   "referencia": "Se aplica la misma ganancia a los dos canales (enlace estéreo)",
+   "porque": "Normalizar no debe mover la imagen estéreo",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "normalizar",
+   "nombre": "errores",
+   "que": "Un audio en silencio, un objetivo de +3 LUFS o un techo de +1 dBTP dan error",
+   "referencia": "Contrato de medir.normalizar: objetivo entre −60 y 0 LUFS, techo entre −20 y 0 dBTP",
+   "porque": "Evita pedir ganancias infinitas o picos por encima de 0 dBFS",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "licencias",
+   "nombre": "cc0_todo_permitido",
+   "que": "Una obra CC0 se puede vender, remezclar y publicar sin condiciones (solo «cc0_libre»)",
+   "referencia": "Creative Commons CC0 1.0: renuncia a todos los derechos en lo que la ley permite",
+   "porque": "Freesound tiene muchos sonidos CC0: se pueden usar en una producción comercial sin trámites",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "licencias",
+   "nombre": "by_exige_atribucion",
+   "que": "CC BY permite vender y remezclar con la condición de atribución",
+   "referencia": "CC BY 4.0, §3(a): dar crédito, enlazar la licencia e indicar los cambios",
+   "porque": "Citar bien una muestra BY es obligatorio aunque se venda la canción",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "licencias",
+   "nombre": "nc_prohibe_vender",
+   "que": "CC BY-NC no permite vender (no_comercial) pero sí publicar gratis o usar en clase, con atribución",
+   "referencia": "CC BY-NC 4.0, §1(i): «NonCommercial» = no destinado a ventaja comercial o compensación monetaria",
+   "porque": "Error común: usar un loop NC en un tema que luego se monetiza",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "licencias",
+   "nombre": "nd_prohibe_remezclar",
+   "que": "CC BY-ND no permite remezclar ni modificar, pero sí vender o publicar copias sin cambios (con atribución)",
+   "referencia": "CC BY-ND 4.0: sin obras derivadas; el uso comercial de copias exactas está permitido",
+   "porque": "Un tema ND se puede pasar en un programa, pero no samplear",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "licencias",
+   "nombre": "sa_compartir_igual",
+   "que": "CC BY-SA permite remezclar con atribución y compartir igual; BY-NC-SA permite remezclar sin vender y prohíbe vender",
+   "referencia": "CC BY-SA 4.0 §3(b) (ShareAlike); CC BY-NC-SA 4.0",
+   "porque": "La remezcla de una obra SA tiene que publicarse con la misma licencia: decide cómo se publica el proyecto",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "licencias",
+   "nombre": "todos_los_derechos",
+   "que": "Una obra con todos los derechos reservados no se puede publicar, vender ni remezclar sin permiso; en clase, solo dentro de la excepción educativa",
+   "referencia": "Derecho de autor (Convenio de Berna); excepciones de cita e ilustración de la enseñanza",
+   "porque": "Subir a una plataforma un tema con una muestra sin licencia lleva a bloqueos y reclamos",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "licencias",
+   "nombre": "gpl_vender_con_codigo",
+   "que": "Un programa GPL v3 se puede vender, pero hay que dar el código fuente con la misma licencia; la música hecha con él es libre",
+   "referencia": "GNU GPL v3 §4–6 (distribución con código fuente correspondiente) y la FAQ de la FSF sobre la salida de los programas",
+   "porque": "Responde a dos dudas: «¿puedo vender LMMS?» (sí, con su código) y «¿puedo vender lo que hago en Ardour?» (sí)",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "licencias",
+   "nombre": "gpl_modificar_en_privado",
+   "que": "Modificar un programa GPL para uno mismo está permitido y las obligaciones empiezan solo al distribuir (no exige dar el código)",
+   "referencia": "GNU GPL v3 §2 (uso y modificación privados) y §5 (obligaciones al transmitir)",
+   "porque": "El estudiante puede experimentar con el código de openDAW o Ardour sin publicar nada",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "licencias",
+   "nombre": "agpl_clausula_de_red",
+   "que": "Modificar un programa AGPL v3 obliga a ofrecer el código a quienes lo usen por la red (agpl_red), aunque no se distribuya",
+   "referencia": "GNU AGPL v3 §13 (interacción remota a través de una red)",
+   "porque": "openDAW es AGPL: una versión modificada en un servidor público debe publicar su código",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "licencias",
+   "nombre": "permisivas_y_lgpl",
+   "que": "MIT pide conservar el aviso al publicar; Apache 2.0 además indicar los cambios; LGPL permite enlazar desde un programa propio",
+   "referencia": "Licencia MIT; Apache 2.0 §4(a–d); GNU LGPL v3 §4 (obras combinadas)",
+   "porque": "Strudel (AGPL), Tone.js (MIT) y Faust (LGPL/GPL) tienen reglas distintas para reutilizar su código",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "licencias",
+   "nombre": "propietaria",
+   "que": "Un programa propietario no se puede vender ni compartir ni modificar; en clase se usa con una licencia por puesto",
+   "referencia": "Contratos de licencia de usuario final (EULA) típicos",
+   "porque": "Compara el software cerrado con el libre en la rúbrica de plataformas",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "licencias",
+   "nombre": "ia_no_comercial",
+   "que": "Lo generado con un modelo CC BY-NC no se puede vender pero sí publicar gratis, con atribución al modelo y declaración de IA",
+   "referencia": "Licencias CC BY-NC de pesos de modelos (p. ej. MusicGen de Meta: pesos CC BY-NC 4.0)",
+   "porque": "Usar un modelo NC en un sencillo comercial es un error que el curso quiere evitar",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "licencias",
+   "nombre": "ia_comunitaria_limite",
+   "que": "Con una licencia comunitaria se puede vender con la nota de atribución y el límite de 1 millón de US$ de ingresos anuales",
+   "referencia": "Stability AI Community License (2024): uso comercial gratis por debajo de 1 M US$ de ingresos anuales",
+   "porque": "Un músico independiente puede usar Stable Audio Open comercialmente; un sello grande, no sin licencia empresarial",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "licencias",
+   "nombre": "ia_cerrada_plan_gratuito",
+   "que": "Con un servicio cerrado, vender lo generado en el plan gratuito no está permitido; usarlo en clase sí, según los términos de servicio",
+   "referencia": "Términos de servicio de Suno y Udio: en el plan gratuito las salidas son de uso no comercial",
+   "porque": "Muchos estudiantes creen que lo que genera la IA es suyo y vendible: depende del plan",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "licencias",
+   "nombre": "ia_permisiva",
+   "que": "Un modelo MIT o Apache 2.0 permite vender lo generado (ia_salida_libre), siempre con la declaración de IA",
+   "referencia": "Licencias permisivas de pesos (p. ej. ACE-Step: Apache 2.0; Basic Pitch: Apache 2.0)",
+   "porque": "Las herramientas de IA abiertas del curso se pueden usar en el proyecto final",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "licencias",
+   "nombre": "combinacion_es_la_mas_estricta",
+   "que": "Una muestra CC BY más una melodía de un modelo CC BY-NC no se pueden vender juntas: manda la condición más estricta",
+   "referencia": "Cada material conserva su licencia; la obra solo puede usarse como lo permitan todas",
+   "porque": "Un proyecto mezcla programas, muestras y salidas de IA: hay que revisar cada pieza",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "licencias",
+   "nombre": "errores",
+   "que": "Un uso desconocido, una licencia desconocida o no indicar nada dan un error explicado",
+   "referencia": "Contrato de licencias.evaluar",
+   "porque": "La herramienta guía al estudiante en lugar de responder al azar",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "licencias",
+   "nombre": "matriz_completa_bilingue",
+   "que": "Las 1955 combinaciones (7 software × 8 obra × 7 modelo × 5 usos, sin la vacía) responden sin error, con explicación en español e inglés que empieza por «Permitido»/«Allowed» o «No permitido»/«Not allowed» según el veredicto",
+   "referencia": "Recorrido exhaustivo de las entradas del contrato",
+   "porque": "El asistente debe responder cualquier combinación que el estudiante elija en la web",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "api",
+   "nombre": "operaciones_del_plan",
+   "que": "La puerta responde a las 15 operaciones del contrato del PLAN (latencia.*, ninjam, patron.*, sintesis, demo.*, medir.*, licencias, wav.*) y las lista con «ops»",
+   "referencia": "Tabla «API del núcleo» de PLAN.md",
+   "porque": "La web, los videos y las pruebas hablan con el núcleo solo por esta puerta",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "api",
+   "nombre": "errores_bilingues",
+   "que": "Una op desconocida, un JSON mal escrito o un texto que no es objeto responden {ok:false, error, error_en}",
+   "referencia": "Contrato de errores de api_json.hpp",
+   "porque": "La web muestra el error en el idioma de la interfaz",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "api",
+   "nombre": "presupuesto_por_json",
+   "que": "latencia.presupuesto por JSON devuelve total_ms, ida_vuelta_ms = 2 × total, las 6 partes en orden y el veredicto",
+   "referencia": "Contrato del PLAN: {total_ms, partes:[{id, ms}], veredicto}",
+   "porque": "La barra apilada de la escena «presupuesto» se dibuja con estas partes",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "api",
+   "nombre": "patron_analizar_por_json",
+   "que": "patron.analizar devuelve eventos con ciclo, inicio, fin, sonido, n (si hay variante) y las fracciones exactas inicio_fr / fin_fr",
+   "referencia": "Contrato del PLAN: {ok, eventos:[{ciclo, inicio, fin, sonido}], sonidos, operadores}",
+   "porque": "La rejilla de eventos de la web y los criterios patron_* usan esta respuesta",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "api",
+   "nombre": "audio_en_la_bandeja",
+   "que": "patron.render deja el audio en la bandeja de salida y responde su descripción con la misma huella que el render directo",
+   "referencia": "Diseño de api_json.hpp: el audio no viaja en el JSON sino por la bandeja (Float32Array en la web)",
+   "porque": "Así la web no convierte millones de muestras a texto",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "api",
+   "nombre": "sintesis_params_anidados",
+   "que": "sintesis.render acepta los parámetros dentro de «params» (SonidoEscena de tipos.ts) o en el nivel superior, con el mismo audio",
+   "referencia": "tipos.ts: { op: \"sintesis.render\"; params: Record<string, unknown> }",
+   "porque": "Las escenas de las unidades usan la forma anidada; el laboratorio, la plana",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "api",
+   "nombre": "base64_rfc4648",
+   "que": "base64 codifica «Man» como «TWFu» y «foobar» como «Zm9vYmFy» (y «fo» como «Zm8=»), e ida y vuelta es exacta",
+   "referencia": "RFC 4648, §10 (vectores de prueba)",
+   "porque": "Con base64 la CLI y las pruebas pueden pasar WAV completos dentro del JSON",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "api",
+   "nombre": "entradas_de_audio",
+   "que": "medir.sonoridad da el mismo resultado con el audio en la bandeja, como WAV en base64 o como lista «datos»",
+   "referencia": "Las tres fuentes de audio de api_json.hpp",
+   "porque": "La web usa la bandeja; las pruebas en Node y la CLI pueden mandar el WAV dentro del JSON",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "api",
+   "nombre": "devolver_wav",
+   "que": "Con «devolver»: «wav_base64» la respuesta trae un WAV válido de la misma duración",
+   "referencia": "Opción de api_json.hpp para clientes sin acceso a la bandeja",
+   "porque": "La CLI y otros programas pueden obtener el audio sin archivos intermedios",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "api",
+   "nombre": "sonoridad_silencio_es_null",
+   "que": "Medir silencio responde null en lufs_integrado y pico_real_db (no −200)",
+   "referencia": "JSON no tiene −∞; null es «sin valor»",
+   "porque": "La web muestra «—» en lugar de un número engañoso",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "api",
+   "nombre": "alinear_y_corregir",
+   "que": "medir.alinear con dos ranuras da el desfase y con «corregir» deja en la bandeja el segundo audio alineado (vuelve a dar desfase 0)",
+   "referencia": "Ranuras 0 («a») y 1 («b») de la bandeja",
+   "porque": "La herramienta «alinear» entrega el stem corregido listo para descargar",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "api",
+   "nombre": "licencias_por_json",
+   "que": "licencias.evaluar responde permitido, la lista de ids, la explicación {es, en} y el detalle por condición",
+   "referencia": "Contrato del PLAN: {permitido, condiciones:[id], explicacion:{es, en}}",
+   "porque": "El criterio licencia_correcta compara la respuesta del estudiante con esta",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "api",
+   "nombre": "escenas_de_tipos_ts",
+   "que": "Las cuatro escenas de sonido de tipos.ts (patron.render, sintesis.render, demo.ensayo, demo.ninjam) se renderizan tal como se escriben en las unidades",
+   "referencia": "SonidoEscena de web/src/contenido/tipos.ts (cps y semilla opcionales)",
+   "porque": "Los videos usan `ppm render escena.json` con esas mismas escenas",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "api",
+   "nombre": "wav_leer_y_escribir",
+   "que": "wav.escribir guarda el WAV en la bandeja de bytes y wav.leer (con wav_base64) devuelve el mismo audio, con bits y formato",
+   "referencia": "Contrato del PLAN: wav.leer / wav.escribir, 16/24/32f bits, mono y estéreo",
+   "porque": "La entrega del estudiante entra como WAV y los render salen como WAV",
+   "ok": true,
+   "comprobaciones": 3
+  }
+ ]
+}

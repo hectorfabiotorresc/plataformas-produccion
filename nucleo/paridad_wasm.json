@@ -1,0 +1,241 @@
+{
+ "fecha": "2026-12-01T18:43:40.439Z",
+ "total": 26,
+ "fallos": 0,
+ "pruebas": [
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "latencia_fibra",
+   "que": "La op latencia.presupuesto responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/ppm llamar` (clang nativo, -O2) comparada carácter por carácter con ppm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (ppm render) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "latencia_opus_4g",
+   "que": "La op latencia.presupuesto responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/ppm llamar` (clang nativo, -O2) comparada carácter por carácter con ppm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (ppm render) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "latencia_error",
+   "que": "La op latencia.presupuesto responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/ppm llamar` (clang nativo, -O2) comparada carácter por carácter con ppm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (ppm render) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "jitter_semilla",
+   "que": "La op latencia.simular responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/ppm llamar` (clang nativo, -O2) comparada carácter por carácter con ppm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (ppm render) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "tempo",
+   "que": "La op latencia.tempo responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/ppm llamar` (clang nativo, -O2) comparada carácter por carácter con ppm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (ppm render) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "ninjam",
+   "que": "La op ninjam.intervalo responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/ppm llamar` (clang nativo, -O2) comparada carácter por carácter con ppm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (ppm render) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "patron_basico",
+   "que": "La op patron.analizar responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/ppm llamar` (clang nativo, -O2) comparada carácter por carácter con ppm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (ppm render) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "patron_complejo",
+   "que": "La op patron.analizar responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/ppm llamar` (clang nativo, -O2) comparada carácter por carácter con ppm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (ppm render) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "patron_error",
+   "que": "La op patron.analizar responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/ppm llamar` (clang nativo, -O2) comparada carácter por carácter con ppm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (ppm render) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "patron_render",
+   "que": "La op patron.render responde el mismo JSON en C++ nativo y en WebAssembly (huella del audio 53942f7e3acafc14)",
+   "referencia": "Salida de `nucleo/bin/ppm llamar` (clang nativo, -O2) comparada carácter por carácter con ppm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (ppm render) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "patron_render_azar",
+   "que": "La op patron.render responde el mismo JSON en C++ nativo y en WebAssembly (huella del audio 31659d9ce04c83bc)",
+   "referencia": "Salida de `nucleo/bin/ppm llamar` (clang nativo, -O2) comparada carácter por carácter con ppm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (ppm render) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "sintesis_seno",
+   "que": "La op sintesis.render responde el mismo JSON en C++ nativo y en WebAssembly (huella del audio bbf6a774cf640640)",
+   "referencia": "Salida de `nucleo/bin/ppm llamar` (clang nativo, -O2) comparada carácter por carácter con ppm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (ppm render) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "sintesis_lfo_filtro",
+   "que": "La op sintesis.render responde el mismo JSON en C++ nativo y en WebAssembly (huella del audio f4e15ac1ff7cdd03)",
+   "referencia": "Salida de `nucleo/bin/ppm llamar` (clang nativo, -O2) comparada carácter por carácter con ppm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (ppm render) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "sintesis_notas_ruido",
+   "que": "La op sintesis.render responde el mismo JSON en C++ nativo y en WebAssembly (huella del audio 7496e534b452f204)",
+   "referencia": "Salida de `nucleo/bin/ppm llamar` (clang nativo, -O2) comparada carácter por carácter con ppm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (ppm render) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "demo_ensayo",
+   "que": "La op demo.ensayo responde el mismo JSON en C++ nativo y en WebAssembly (huella del audio 268a6189509b66b9)",
+   "referencia": "Salida de `nucleo/bin/ppm llamar` (clang nativo, -O2) comparada carácter por carácter con ppm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (ppm render) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "demo_ninjam",
+   "que": "La op demo.ninjam responde el mismo JSON en C++ nativo y en WebAssembly (huella del audio 04a4c6a77339d62b)",
+   "referencia": "Salida de `nucleo/bin/ppm llamar` (clang nativo, -O2) comparada carácter por carácter con ppm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (ppm render) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "sonoridad_patron",
+   "que": "La op medir.sonoridad responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/ppm llamar` (clang nativo, -O2) comparada carácter por carácter con ppm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (ppm render) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "sonoridad_estereo",
+   "que": "La op medir.sonoridad responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/ppm llamar` (clang nativo, -O2) comparada carácter por carácter con ppm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (ppm render) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "alinear",
+   "que": "La op medir.alinear responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/ppm llamar` (clang nativo, -O2) comparada carácter por carácter con ppm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (ppm render) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "alinear_corregir",
+   "que": "La op medir.alinear responde el mismo JSON en C++ nativo y en WebAssembly (huella del audio 0596cbce65ce1311)",
+   "referencia": "Salida de `nucleo/bin/ppm llamar` (clang nativo, -O2) comparada carácter por carácter con ppm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (ppm render) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "normalizar_14",
+   "que": "La op medir.normalizar responde el mismo JSON en C++ nativo y en WebAssembly (huella del audio 94303d94c212304a)",
+   "referencia": "Salida de `nucleo/bin/ppm llamar` (clang nativo, -O2) comparada carácter por carácter con ppm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (ppm render) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "normalizar_9_limitador",
+   "que": "La op medir.normalizar responde el mismo JSON en C++ nativo y en WebAssembly (huella del audio d69a387e1815c8d4)",
+   "referencia": "Salida de `nucleo/bin/ppm llamar` (clang nativo, -O2) comparada carácter por carácter con ppm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (ppm render) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "licencias_gpl_vender",
+   "que": "La op licencias.evaluar responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/ppm llamar` (clang nativo, -O2) comparada carácter por carácter con ppm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (ppm render) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "licencias_combinada",
+   "que": "La op licencias.evaluar responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/ppm llamar` (clang nativo, -O2) comparada carácter por carácter con ppm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (ppm render) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "wav_escribir",
+   "que": "La op wav.escribir responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/ppm llamar` (clang nativo, -O2) comparada carácter por carácter con ppm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (ppm render) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "ops",
+   "que": "La op ops responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/ppm llamar` (clang nativo, -O2) comparada carácter por carácter con ppm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (ppm render) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  }
+ ]
+}

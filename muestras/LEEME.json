@@ -1,0 +1,49 @@
+{
+ "generado": "2026-12-01T18:43:45.610Z",
+ "desfase_ms": 37,
+ "archivos": {
+  "bateria_referencia": {
+   "ok": true,
+   "lufs_integrado": -16.8411935392,
+   "lufs_corto_max": -16.6469377174,
+   "lufs_momentaneo_max": -13.7879610949,
+   "pico_db": -1.00244618422,
+   "pico_real_db": -0.98479229488,
+   "rms_db": -15.456278488,
+   "duracion_s": 9,
+   "frecuencia": 48000,
+   "canales": 1
+  },
+  "bajo_remoto": {
+   "ok": true,
+   "lufs_integrado": -17.2458449498,
+   "lufs_corto_max": -16.5249711268,
+   "lufs_momentaneo_max": -14.5683728628,
+   "pico_db": -1.00244618422,
+   "pico_real_db": -0.999043002525,
+   "rms_db": -15.592009896,
+   "duracion_s": 9,
+   "frecuencia": 48000,
+   "canales": 1
+  },
+  "mezcla_baja": {
+   "ok": true,
+   "lufs_integrado": -23.999999637,
+   "lufs_corto_max": -23.296310084,
+   "lufs_momentaneo_max": -21.8572365536,
+   "pico_db": -8.04449298461,
+   "pico_real_db": -8.04148916934,
+   "rms_db": -22.5514571382,
+   "duracion_s": 17,
+   "frecuencia": 48000,
+   "canales": 1
+  }
+ },
+ "alineacion": {
+  "ok": true,
+  "desfase_muestras": 1776,
+  "desfase_ms": 37,
+  "correlacion": 0.78230341,
+  "ventana_muestras": 96000
+ }
+}
