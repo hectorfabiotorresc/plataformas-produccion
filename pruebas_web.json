@@ -1,6 +1,6 @@
 {
- "fecha": "2026-12-01T23:16:11.630Z",
- "total": 116,
+ "fecha": "2026-12-05T19:57:28.304Z",
+ "total": 117,
  "fallos": 0,
  "pruebas": [
   {
@@ -60,10 +60,10 @@
   {
    "archivo": "pruebas/criterios_audio.test.ts",
    "titulo_es": "sonoridad y pico_real_max: medidos por el núcleo y tras normalizar",
-   "titulo_en": "sonoridad and pico_real_max: measured by the core and after normalising",
+   "titulo_en": "sonoridad and pico_real_max: measured by the core and after normalizing",
    "referencia": "ITU-R BS.1770-4 y medir.normalizar; u15: −15…−13 LUFS y ≤ −1 dBTP || ITU-R BS.1770-4 and medir.normalizar; u15: −15…−13 LUFS and ≤ −1 dBTP",
    "es": "La mezcla de demostración mezcla_baja.wav está a −24 LUFS: no cumple −15…−13. Tras normalizar con el núcleo a −14 LUFS / −1 dBTP, la versión normalizada cumple los dos criterios. Un silencio no tiene sonoridad y falla.",
-   "en": "The demo mix mezcla_baja.wav is at −24 LUFS: it fails −15…−13. After normalising with the core to −14 LUFS / −1 dBTP, the normalised version meets both criteria. Silence has no loudness and fails.",
+   "en": "The demo mix mezcla_baja.wav is at −24 LUFS: it fails −15…−13. After normalizing with the core to −14 LUFS / −1 dBTP, the normalized version meets both criteria. Silence has no loudness and fails.",
    "ok": true
   },
   {
@@ -177,10 +177,10 @@
   {
    "archivo": "pruebas/criterios_formularios_faust.test.ts",
    "titulo_es": "declaracion_ia: herramienta, versión, instrucción, parte y licencia",
-   "titulo_en": "declaracion_ia: tool, version, prompt, part and licence",
+   "titulo_en": "declaracion_ia: tool, version, prompt, part and license",
    "referencia": "Norma 1 de IA del curso (Temario_PPM.md) || Course AI rule 1",
    "es": "El inicial de u06-e7 trae solo herramienta y licencia (ACE-Step 1.5, MIT): no cumple. Al completar versión, instrucción y parte usada, cumple. Se cuentan solo las declaraciones completas.",
-   "en": "u06-e7's initial state has only tool and licence (ACE-Step 1.5, MIT): it fails. Completing version, prompt and part used makes it pass. Only complete statements count.",
+   "en": "u06-e7's initial state has only tool and license (ACE-Step 1.5, MIT): it fails. Completing version, prompt and part used makes it pass. Only complete statements count.",
    "ok": true
   },
   {
@@ -189,7 +189,7 @@
    "titulo_en": "manifiesto_faircamp: catalog.eno and release.eno with the requested fields",
    "referencia": "Faircamp 1.7 (faircamp.org/docs): title, base_url, release_artist, date AAAA-MM-DD, cover; u15-e5 || Faircamp 1.7 docs; u15-e5",
    "es": "Con título del catálogo, título del lanzamiento, artista, licencia y portada se cumplen los campos de u15-e5 (catalog_title, release_title, artist, license, cover). Sin portada falla. Una fecha «1/12/2026» se rechaza porque Faircamp pide AAAA-MM-DD. El texto eno generado vuelve a leerse con las mismas claves.",
-   "en": "With catalogue title, release title, artist, licence and cover, u15-e5's fields (catalog_title, release_title, artist, license, cover) pass. Without a cover it fails. A date “1/12/2026” is rejected because Faircamp wants YYYY-MM-DD. The generated eno text reads back with the same keys.",
+   "en": "With catalogue title, release title, artist, license and cover, u15-e5's fields (catalog_title, release_title, artist, license, cover) pass. Without a cover it fails. A date “1/12/2026” is rejected because Faircamp wants YYYY-MM-DD. The generated eno text reads back with the same keys.",
    "ok": true
   },
   {
@@ -477,7 +477,16 @@
    "titulo_en": "normalizar brings the mix to −14 LUFS without exceeding −1 dBTP",
    "referencia": "medir.normalizar con limitador de pico real; objetivo de plataformas −14 LUFS / −1 dBTP || medir.normalizar with true-peak limiter",
    "es": "La mezcla de demostración a −24 LUFS, normalizada por el núcleo, queda a −14 ± 0,5 LUFS y con pico real ≤ −1 dBTP (+0,1 de margen de medición). Es lo que hace el botón del medidor antes de descargar el WAV.",
-   "en": "The demo mix at −24 LUFS, normalised by the core, ends at −14 ± 0.5 LUFS with true peak ≤ −1 dBTP (+0.1 measuring margin). It's what the meter's button does before downloading the WAV.",
+   "en": "The demo mix at −24 LUFS, normalized by the core, ends at −14 ± 0.5 LUFS with true peak ≤ −1 dBTP (+0.1 measuring margin). It's what the meter's button does before downloading the WAV.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/narracion.test.ts",
+   "titulo_es": "cada explicación en inglés tiene su clip de voz y dura lo que se tarda en leerla",
+   "titulo_en": "Every English explanation has its voice clip, as long as it takes to read it",
+   "referencia": "plataformas.py (TSPM_Narracion_voz_profesor_EN): un clip por texto, clave FNV-1a; ritmo de lectura en voz alta, 8 a 24 caracteres por segundo || plataformas.py (TSPM_Narracion_voz_profesor_EN): one clip per text, FNV-1a key; reading-aloud pace, 8 to 24 characters per second",
+   "es": "La explicación busca la voz por la huella de su texto. Si alguien cambia una frase y no genera el clip nuevo, ese paso queda mudo; esta prueba lo avisa. También revisa que la duración corresponda al largo del texto: un clip cortado o con un silencio largo se sale de 5 a 28 caracteres por segundo (margen amplio porque números y fórmulas se leen con más palabras de las que se escriben).",
+   "en": "The explanation finds its voice by the fingerprint of its text. If someone edits a sentence without generating the new clip, that step goes silent; this test reports it. It also checks that the length matches the text: a truncated clip or one with a long silence falls outside 5 to 28 characters per second (a wide margin, because numbers and formulas are read with more words than they are written with).",
    "ok": true
   },
   {
