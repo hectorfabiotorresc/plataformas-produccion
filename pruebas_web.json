@@ -1,6 +1,6 @@
 {
- "fecha": "2026-12-06T16:19:04.833Z",
- "total": 127,
+ "fecha": "2026-12-09T00:25:58.398Z",
+ "total": 147,
  "fallos": 0,
  "pruebas": [
   {
@@ -185,11 +185,29 @@
   },
   {
    "archivo": "pruebas/criterios_formularios_faust.test.ts",
-   "titulo_es": "manifiesto_faircamp: catalog.eno y release.eno con los campos pedidos",
-   "titulo_en": "manifiesto_faircamp: catalog.eno and release.eno with the requested fields",
-   "referencia": "Faircamp 1.7 (faircamp.org/docs): title, base_url, release_artist, date AAAA-MM-DD, cover; u15-e5 || Faircamp 1.7 docs; u15-e5",
-   "es": "Con título del catálogo, título del lanzamiento, artista, licencia y portada se cumplen los campos de u15-e5 (catalog_title, release_title, artist, license, cover). Sin portada falla. Una fecha «1/12/2026» se rechaza porque Faircamp pide AAAA-MM-DD. El texto eno generado vuelve a leerse con las mismas claves.",
-   "en": "With catalogue title, release title, artist, license and cover, u15-e5's fields (catalog_title, release_title, artist, license, cover) pass. Without a cover it fails. A date “1/12/2026” is rejected because Faircamp wants YYYY-MM-DD. The generated eno text reads back with the same keys.",
+   "titulo_es": "manifiesto_faircamp: site.eno y multitrack.eno de Faircamp 2 con los campos pedidos",
+   "titulo_en": "manifiesto_faircamp: Faircamp 2 site.eno and multitrack.eno with the requested fields",
+   "referencia": "Faircamp 2.0.2 (faircamp.org/docs/2.0.2/reference/site y /multitrack): title, base_url, artists (lista), released AAAA-MM-DD, cover y cover_description; u15-e2 || Faircamp 2.0.2 docs, site and multitrack reference; u15-e2",
+   "es": "Con título del sitio, título del lanzamiento, artista, licencia y portada se cumplen los campos de u15-e2 (catalog_title, release_title, artist, license, cover). Sin portada falla. Una fecha «1/12/2026» se rechaza porque Faircamp pide AAAA-MM-DD. Los nombres que el curso usaba con Faircamp 1.7 (artist, date) siguen valiendo como alias de artists y released. El texto eno generado vuelve a leerse con las claves de la versión 2.",
+   "en": "With site title, release title, artist, license and cover, u15-e2's fields (catalog_title, release_title, artist, license, cover) pass. Without a cover it fails. A date “1/12/2026” is rejected because Faircamp wants YYYY-MM-DD. The names the course used with Faircamp 1.7 (artist, date) still work as aliases of artists and released. The generated eno text reads back with the version 2 keys.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_formularios_faust.test.ts",
+   "titulo_es": "Faircamp 2: el manifiesto generado tiene la forma de la documentación y no usa claves de la 1.7",
+   "titulo_en": "Faircamp 2: the generated manifest has the documented shape and no 1.7 keys",
+   "referencia": "Faircamp 2.0.2: guía «Manifests» (ejemplo de multitrack.eno), referencia «Multitrack settings» (artists como lista, released, cover_description, download_formats, price con download_access: paycurtain) y CHANGELOG 2.0 (catalog.eno pasa a site.eno; release.eno a multitrack.eno o track.eno) || Faircamp 2.0.2: “Manifests” guide, “Multitrack settings” reference and the 2.0 CHANGELOG",
+   "es": "Se arma el lanzamiento de la semana 15 y se compara el texto completo con el que pide la documentación: artists es una lista con guiones, la fecha va en released, la portada en dos líneas (cover y cover_description), los formatos en download_formats y la licencia dentro del bloque more. Ninguna clave de la versión 1.7 (release_artist, date, release_downloads, el bloque cover con file y description, label_mode) puede aparecer, porque Faircamp 2 las rechaza. Con una sola pista el archivo se llama track.eno; con dos o más, multitrack.eno.",
+   "en": "The week 15 release is built and the full text is compared with what the documentation asks for: artists is a dashed list, the date goes in released, the cover takes two lines (cover and cover_description), the formats go in download_formats and the license inside the more block. No version 1.7 key (release_artist, date, release_downloads, the cover block with file and description, label_mode) may appear, because Faircamp 2 rejects them. With a single track the file is called track.eno; with two or more, multitrack.eno.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_formularios_faust.test.ts",
+   "titulo_es": "Faircamp 2: el estado guardado con claves de la 1.7 se lee con las nuevas, y la sinopsis del sitio va en catalog.eno",
+   "titulo_en": "Faircamp 2: state saved with 1.7 keys reads with the new ones, and the site synopsis goes in catalog.eno",
+   "referencia": "Faircamp 2.0.2: migrate/src/v1_to_v2 (release_artist → artists, date → released, release_downloads → download_formats, opus → opus_128), core/src/download_format.rs (formatos válidos) y referencia «Catalog settings» (catalog.eno en su propia carpeta, homepage, synopsis de 256 caracteres) || Faircamp 2.0.2: v1 to v2 migration code, download_format.rs and the “Catalog settings” reference",
+   "es": "Quien llenó el laboratorio antes del cambio tiene guardado release_artist, date y release_downloads. Al abrirlo, esos valores pasan a artists, released y download_formats, igual que hace «faircamp migrate», y «opus» se escribe opus_128, que es el nombre que acepta la versión 2. Un formato que no existe (mp4) se avisa como error. site.eno solo admite ajustes del sitio, así que la sinopsis del sitio sale en un catalog.eno aparte, marcado como página de inicio.",
+   "en": "Whoever filled in the lab before the change has release_artist, date and release_downloads saved. On opening, those values move to artists, released and download_formats, as “faircamp migrate” does, and “opus” is written opus_128, the name version 2 accepts. A format that does not exist (mp4) is reported as an error. site.eno only takes site settings, so the site synopsis comes out in a separate catalog.eno, marked as the homepage.",
    "ok": true
   },
   {
@@ -361,6 +379,114 @@
    "referencia": "escenas/red_disposicion.ts (cajas de nodos, nombres y etiquetas en el lienzo 960×540) || red_disposicion.ts",
    "es": "Para cada escena «red» de las 16 semanas (y para una red apretada de prueba con nodos casi encima unos de otros) se calcula la disposición en español y en inglés: ningún nombre ni etiqueta de ms choca con un nodo, con otro nombre o con otra etiqueta, y todo queda dentro del lienzo. Antes, en la semana 10 la etiqueta «6 ms» quedaba debajo del nodo de Medellín.",
    "en": "For every “red” scene of the 16 weeks (and for a cramped test network with nearly overlapping nodes) the layout is computed in Spanish and English: no name or ms label hits a node, another name or another label, and everything stays inside the canvas. Before, in week 10 the “6 ms” label sat under the Medellín node.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/guias.test.ts",
+   "titulo_es": "están las 25 guías y cada ficha la cubre una sola",
+   "titulo_en": "All 25 guides exist and each card is covered by exactly one",
+   "referencia": "ORDEN de src/contenido/guias/index.ts y las fichas de plataformas.ts || ORDEN in src/contenido/guias/index.ts and the cards in plataformas.ts",
+   "es": "El profesor pidió explicación y práctica de todas las plataformas que el curso usa: si faltara una guía, esa plataforma quedaría solo con su ficha.",
+   "en": "The professor asked for an explanation and a practice for every platform the course uses: a missing guide would leave that platform with only its card.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/guias.test.ts",
+   "titulo_es": "cada guía tiene todas sus partes en la cantidad pedida",
+   "titulo_en": "Each guide has every part in the required amount",
+   "referencia": "tipos_guia.ts: 5–8 funciones, 6–10 pasos, 3–4 ejercicios, 3–5 problemas, fuentes || tipos_guia.ts: 5–8 functions, 6–10 steps, 3–4 exercises, 3–5 problems, sources",
+   "es": "Una guía sin funciones, sin práctica o sin fuentes no enseña a usar la plataforma ni se puede revisar contra la real.",
+   "en": "A guide without functions, practice or sources neither teaches the platform nor can be checked against the real one.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/guias.test.ts",
+   "titulo_es": "todo el texto está en español y en inglés",
+   "titulo_en": "All text is in Spanish and in English",
+   "referencia": "Regla de la plataforma: todo texto visible es { es, en } || Platform rule: all visible text is { es, en }",
+   "es": "La página y los videos salen en los dos idiomas: un texto vacío o repetido deja un hueco o español en la versión inglesa.",
+   "en": "The page and the videos come in both languages: an empty or repeated text leaves a gap or Spanish in the English version.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/guias.test.ts",
+   "titulo_es": "lo que se narra se puede leer en voz alta",
+   "titulo_en": "What is narrated can be read aloud",
+   "referencia": "Guion de los videos: resumen, funciones y pasos se leen tal cual || Video script: summary, functions and steps are read as written",
+   "es": "La voz lee estos textos: una flecha o un signo suelto se oyen mal o no se oyen. Las direcciones web y los comandos se muestran en pantalla y la voz los nombra.",
+   "en": "The voice reads these texts: an arrow or a stray symbol sounds wrong or is skipped. Web addresses and commands are shown on screen and the voice names them.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/guias.test.ts",
+   "titulo_es": "cada ejercicio se aprueba con la respuesta correcta y no con una equivocada",
+   "titulo_en": "Each exercise passes with the right answer and fails with a wrong one",
+   "referencia": "Los mismos verificadores de las semanas (verificacion/comprobar.ts) || The same checkers as the weeks (verificacion/comprobar.ts)",
+   "es": "Un ejercicio imposible de aprobar, o que se aprueba con cualquier cosa, no enseña ni se puede calificar.",
+   "en": "An exercise that cannot be passed, or passes with anything, neither teaches nor can be graded.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/guias.test.ts",
+   "titulo_es": "la página dibuja cada guía, en cada parte y en los dos idiomas",
+   "titulo_en": "The page renders every guide, in every part and both languages",
+   "referencia": "Render de #/plataforma/<id>/<parte> || Render of #/plataforma/<id>/<part>",
+   "es": "Si una guía rompiera la página, el estudiante vería una pantalla en blanco justo donde debe practicar.",
+   "en": "If a guide broke the page, the student would get a blank screen right where they must practice.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/guias.test.ts",
+   "titulo_es": "atajos, versión y licencia tienen su forma en inglés",
+   "titulo_en": "Shortcuts, checked version and license have an English form",
+   "referencia": "src/contenido/guias/cortos_en.ts (CORTOS_EN) || src/contenido/guias/cortos_en.ts (CORTOS_EN)",
+   "es": "Estos textos cortos se guardan como una sola cadena en español. Con la interfaz en inglés salían «(grabar)» o «revisado en dic.»: cada cadena con palabras en español debe tener su equivalente.",
+   "en": "These short texts are stored as one Spanish string. With the interface in English they showed “(grabar)” or “revisado en dic.”: every string with Spanish words must have its equivalent.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/guias.test.ts",
+   "titulo_es": "las semanas dicen lo mismo que las guías verificadas",
+   "titulo_en": "The weekly units say the same as the verified guides",
+   "referencia": "Guías de faircamp, opendaw, faustide, flok, jamulus, audiomass, wamstudio y demucs (campo fuentes de cada una): Faircamp 2.0.2, Jamulus 3.12.6, Faust IDE 1.14.2, código de Flok y de AudioMass, README de Demucs || Guides for faircamp, opendaw, faustide, flok, jamulus, audiomass, wamstudio and demucs (each one's fuentes field)",
+   "es": "Las plataformas cambian y un texto viejo manda al estudiante a un menú que ya no existe. Esta prueba recorre todos los textos de las 16 semanas y falla si vuelve alguno de los datos que las guías corrigieron: los manifiestos y comandos de Faircamp 1.7 (catalog.eno, release.eno, release_artist, faircamp con guiones), el nombre Classroom sin Live Room, los controles de Faust en el panel derecho, la lectura Overall Delay en Settings de Jamulus, elegir destinos antes de crear la sesión de Flok, o cargar un plugin propio en WAM-Studio como si fuera directo. También pide que los pasos nuevos estén: site.eno, multitrack.eno, faircamp build y faircamp preview en la semana 15.",
+   "en": "Platforms change, and an old text sends the student to a menu that no longer exists. This test walks through every text of the 16 weeks and fails if any fact the guides corrected comes back: Faircamp 1.7 manifests and commands (catalog.eno, release.eno, release_artist, faircamp with dashes), the name Classroom without Live Room, Faust controls in the right panel, the Overall Delay reading in Jamulus Settings, choosing targets before creating the Flok session, or loading your own plugin into WAM-Studio as if it were direct. It also requires the new steps to be there: site.eno, multitrack.eno, faircamp build and faircamp preview in week 15.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/guias_semanas.test.ts",
+   "titulo_es": "las 25 guías aparecen en alguna semana y las 16 semanas están en el mapa",
+   "titulo_en": "Every guide has a week and all 16 weeks are mapped",
+   "referencia": "GUIAS_SEMANA de src/contenido/guias/semanas.ts y ORDEN || GUIAS_SEMANA in src/contenido/guias/semanas.ts and ORDEN",
+   "es": "Reorganización del 08-12: cada semana dice qué guías mirar y hacer. Una guía sin semana quedaría escondida para el estudiante.",
+   "en": "08-12 reorganization: each week says which guides to watch and do. A guide with no week would stay hidden from the student.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/guias_semanas.test.ts",
+   "titulo_es": "ninguna semana pide más de 4 videos obligatorios (unos 15 min)",
+   "titulo_en": "No week asks for more than 4 required guide videos",
+   "referencia": "Plan de 16 semanas: 1,5 h de videos y 2,5 h de práctica por semana || 16-week plan: 1.5 h of videos and 2.5 h of practice per week",
+   "es": "Los videos de las guías duran de 2 a 5 minutos: con más de cuatro obligatorios la semana se pasaría de la carga autónoma del PIAA.",
+   "en": "Guide videos last 2 to 5 minutes: more than four required ones would push the week past the PIAA's independent workload.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/guias_semanas.test.ts",
+   "titulo_es": "cada video pedido existe en el disco con sus subtítulos ES y EN",
+   "titulo_en": "Every requested video is on the disk with ES and EN subtitles",
+   "referencia": "Carpeta «Practicas de plataforma» del disco Extreme || The «Practicas de plataforma» folder on the Extreme disk",
+   "es": "La semana muestra el video de cada guía que pide; si faltara el archivo o sus subtítulos, el estudiante vería un reproductor vacío.",
+   "en": "The week shows the video of each guide it asks for; a missing file or subtitle would leave the student with an empty player.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/guias_semanas.test.ts",
+   "titulo_es": "la voz en inglés falta solo en los cinco videos con textos en español en pantalla",
+   "titulo_en": "The English voice is left out only on the five videos with Spanish on-screen text",
+   "referencia": "Decisión del profesor del 08-12-2026 y OCR de los 50 videos || The teacher's decision of 08-12-2026 and OCR of the 50 videos",
+   "es": "Una voz en inglés sobre una pantalla llena de textos en español confunde; esos cinco videos se ven en inglés con subtítulos. Los otros 45 muestran la interfaz en inglés y llevan la voz del profesor.",
+   "en": "An English voice over a screen full of Spanish text is confusing; those five videos are watched in English with subtitles. The other 45 show an English interface and carry the teacher's voice.",
    "ok": true
   },
   {
@@ -575,8 +701,62 @@
    "titulo_es": "cada explicación en inglés tiene su clip de voz y dura lo que se tarda en leerla",
    "titulo_en": "Every English explanation has its voice clip, as long as it takes to read it",
    "referencia": "plataformas.py (TSPM_Narracion_voz_profesor_EN): un clip por texto, clave FNV-1a; ritmo de lectura en voz alta, 8 a 24 caracteres por segundo || plataformas.py (TSPM_Narracion_voz_profesor_EN): one clip per text, FNV-1a key; reading-aloud pace, 8 to 24 characters per second",
-   "es": "La explicación busca la voz por la huella de su texto. Si alguien cambia una frase y no genera el clip nuevo, ese paso queda mudo; esta prueba lo avisa. También revisa que la duración corresponda al largo del texto: un clip cortado o con un silencio largo se sale de 5 a 28 caracteres por segundo (margen amplio porque números y fórmulas se leen con más palabras de las que se escriben).",
-   "en": "The explanation finds its voice by the fingerprint of its text. If someone edits a sentence without generating the new clip, that step goes silent; this test reports it. It also checks that the length matches the text: a truncated clip or one with a long silence falls outside 5 to 28 characters per second (a wide margin, because numbers and formulas are read with more words than they are written with).",
+   "es": "La explicación busca la voz por la huella de su texto. Si alguien cambia una frase y no genera el clip nuevo, ese paso queda mudo; esta prueba lo avisa. También revisa que la duración corresponda al largo del texto: un clip cortado o con un silencio largo se sale de 5 a 28 caracteres por segundo (margen amplio porque números y fórmulas se leen con más palabras de las que se escriben). Un texto corregido cuyo clip todavía no se ha grabado se anota en «pendientes» del manifiesto: la prueba lo deja pasar solo si de verdad no tiene clip, si la clave corresponde a un texto actual y si no hay más de seis. Al instalar los clips nuevos el manifiesto se reescribe y la lista desaparece.",
+   "en": "The explanation finds its voice by the fingerprint of its text. If someone edits a sentence without generating the new clip, that step goes silent; this test reports it. It also checks that the length matches the text: a truncated clip or one with a long silence falls outside 5 to 28 characters per second (a wide margin, because numbers and formulas are read with more words than they are written with). A corrected text whose clip has not been recorded yet is listed under “pendientes” in the manifest: the test lets it through only if it really has no clip, if the key belongs to a current text, and if there are no more than six. Installing the new clips rewrites the manifest and the list disappears.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/previos.test.ts",
+   "titulo_es": "cada una de las 16 semanas declara al menos dos saberes previos, bilingües y de cursos válidos",
+   "titulo_en": "Each of the 16 weeks declares at least two prior-course foundations, bilingual and from valid courses",
+   "referencia": "Pedido del profesor: «el curso de PPM debe integrar lo pasado»; PIAA v2.1, VI «Saberes previos por unidad» || Teacher's request: “PPM must integrate what came before”; PIAA v2.1, VI “Prior knowledge by unit”",
+   "es": "PPM es el curso de cierre: cada semana debe decir qué retoma de los cursos anteriores en vez de reenseñarlo desde cero. Una semana sin ese bloque, o con un texto solo en un idioma, rompería la integración en la web y en Moodle.",
+   "en": "PPM is the closing course: each week must say what it picks up from earlier courses instead of reteaching it from scratch. A week without that block, or with text in only one language, would break the integration on the web and in Moodle.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/previos.test.ts",
+   "titulo_es": "los diez cursos anteriores aparecen en alguna semana y el proyecto final integra al menos cinco",
+   "titulo_en": "All ten earlier courses appear in some week and the final project integrates at least five",
+   "referencia": "Programa TSPM: FUND, EAMB, EAMM, EAMA, ABA, COMP, DA, GM, CONS y PM; PIAA v2.1, unidad 7 || TSPM program: FUND, EAMB, EAMM, EAMA, ABA, COMP, DA, GM, CONS and PM; PIAA v2.1, unit 7",
+   "es": "Si un curso anterior no apareciera en ninguna semana, PPM lo ignoraría; si el proyecto final no reuniera varias competencias previas, no sería un cierre integrador.",
+   "en": "If an earlier course appeared in no week, PPM would be ignoring it; if the final project did not bring several prior skills together, it would not be an integrating capstone.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/previos.test.ts",
+   "titulo_es": "las cifras que retoman los saberes previos coinciden con las de la semana",
+   "titulo_en": "The figures quoted from prior courses match the week's own figures",
+   "referencia": "GM (máster −14 ± 1 LUFS, ≤ −1 dBTP), DA (128 muestras a 48 kHz = 2,67 ms) y los criterios de u10 y u15 || GM (master −14 ± 1 LUFS, ≤ −1 dBTP), DA (128 samples at 48 kHz = 2.67 ms) and the criteria of u10 and u15",
+   "es": "Retomar lo pasado no puede contradecirlo: el bloque de la semana 15 cita el objetivo de sonoridad de Grabación Musical y el de la semana 10 la cuenta del búfer de Audio Digital; deben ser los mismos números que usa la plataforma.",
+   "en": "Picking up the past must not contradict it: the week 15 block quotes Music Recording's loudness target and week 10 quotes Digital Audio's buffer calculation; they must be the same numbers the platform uses.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/previos.test.ts",
+   "titulo_es": "18 guías son obligatorias en alguna semana y 7 son solo de ampliación (cifra del PIAA y del plan)",
+   "titulo_en": "18 guides are required in some week and 7 are optional only (figure in the PIAA and plan)",
+   "referencia": "GUIAS_SEMANA de src/contenido/guias/semanas.ts; PIAA v2.1, VII y Anexo A || GUIAS_SEMANA in src/contenido/guias/semanas.ts; PIAA v2.1, VII and Annex A",
+   "es": "El PIAA, el plan y el estado citan cuántas guías son obligatorias; antes decían 19 y 6, pero el mapa tiene 18 obligatorias (Jamtaba y Stable Audio Open solo con el video E) y 7 de ampliación. La prueba ata la cifra al mapa.",
+   "en": "The PIAA, the plan and the status file quote how many guides are required; they used to say 19 and 6, but the map has 18 required (Jamtaba and Stable Audio Open with the E video only) and 7 optional. The test ties the figure to the map.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/sin_wasm.test.ts",
+   "titulo_es": "la copia en JavaScript corresponde a este ppm.wasm y responde el mismo JSON y el mismo audio",
+   "titulo_en": "The JavaScript copy matches this ppm.wasm and returns the same JSON and the same audio",
+   "referencia": "public/nucleo/ppm_js.js (herramientas/sin_wasm/wasm_a_js.mjs, binaryen wasm2js) frente a public/nucleo/ppm.wasm; huella = tamaño + FNV-1a de los bytes; audio comparado muestra por muestra || public/nucleo/ppm_js.js (herramientas/sin_wasm/wasm_a_js.mjs, binaryen wasm2js) versus public/nucleo/ppm.wasm; fingerprint = size + FNV-1a of the bytes; audio compared sample by sample",
+   "es": "En un iPhone con Modo de aislamiento no existe WebAssembly y el núcleo no cargaba: los laboratorios se quedaban esperando. Ahora, en un ámbito sin WebAssembly, sin_wasm.js reconoce los bytes de ppm.wasm por su huella y usa la copia en JavaScript del mismo C++. Si alguien recompila el núcleo sin regenerar la copia, la huella no coincide y esta prueba falla. Patrones de Strudel con su audio, el ensayo con retraso, presupuestos y simulaciones de latencia, el intervalo de NINJAM y el análisis de patrones deben dar el mismo texto JSON y las mismas muestras, bit a bit.",
+   "en": "On an iPhone in Lockdown Mode there is no WebAssembly and the core did not load: the labs kept waiting. Now, in a scope without WebAssembly, sin_wasm.js recognises the bytes of ppm.wasm by their fingerprint and uses the JavaScript copy of the same C++. If someone recompiles the core without regenerating the copy, the fingerprint does not match and this test fails. Strudel patterns with their audio, the delayed rehearsal, latency budgets and simulations, the NINJAM interval and pattern analysis must give the same JSON text and the same samples, bit for bit.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/sin_wasm.test.ts",
+   "titulo_es": "la interfaz descarga el respaldo solo si falta WebAssembly, antes de instanciar el núcleo, y avisa",
+   "titulo_en": "The interface downloads the fallback only if WebAssembly is missing, before instantiating the core, and warns",
+   "referencia": "Lectura de src/motor/nucleo.ts, src/motor/sin_wasm.ts, src/main.tsx y src/faust/compilador.ts; public/nucleo/sin_wasm.js ejecutado en un ámbito que sí tiene WebAssembly || Reading src/motor/nucleo.ts, src/motor/sin_wasm.ts, src/main.tsx and src/faust/compilador.ts; public/nucleo/sin_wasm.js run in a scope that has WebAssembly",
+   "es": "La copia en JavaScript pesa unos 2,6 MB: solo debe bajar en los navegadores sin WebAssembly. cargarNucleo prepara el respaldo justo antes de instanciar ppm.wasm; el laboratorio de Faust, que sin WebAssembly no puede compilar, lo dice en vez de fallar; en un navegador normal sin_wasm.js no toca nada; y una franja explica cómo excluir el sitio del Modo de aislamiento, que devuelve la velocidad normal.",
+   "en": "The JavaScript copy weighs about 2.6 MB: it should only download in browsers without WebAssembly. cargarNucleo prepares the fallback right before instantiating ppm.wasm; the Faust lab, which cannot compile without WebAssembly, says so instead of failing; in a normal browser sin_wasm.js touches nothing; and a bar explains how to exclude the site from Lockdown Mode, which brings back normal speed.",
    "ok": true
   },
   {
