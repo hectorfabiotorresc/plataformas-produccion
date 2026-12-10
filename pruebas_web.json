@@ -1,6 +1,6 @@
 {
- "fecha": "2026-12-09T00:25:58.398Z",
- "total": 147,
+ "fecha": "2026-12-10T13:31:02.854Z",
+ "total": 165,
  "fallos": 0,
  "pruebas": [
   {
@@ -382,6 +382,33 @@
    "ok": true
   },
   {
+   "archivo": "pruebas/faust_exportar.test.ts",
+   "titulo_es": "el sintetizador de la guía sale como instrumento web polifónico completo",
+   "titulo_en": "The guide's synth comes out as a complete polyphonic web instrument",
+   "referencia": "Guía G12 paso 8; faust2wasm-ts -poly -standalone (@grame/faustwasm) || Guide G12 step 8; faust2wasm-ts -poly -standalone",
+   "es": "El botón de exportar del Faust IDE depende de faustservice, que a veces no responde. El laboratorio compila el código de la guía con libfaust en WebAssembly y arma el mismo instrumento que faust2wasm: como el código tiene «gate», sale polifónico (16 voces) con dsp-module.wasm, mixer-module.wasm, el JSON de la interfaz y las plantillas, más el teclado del computador (la plantilla solo escucha MIDI). Se lee el .zip de vuelta: cada archivo está y su CRC coincide.",
+   "en": "The Faust IDE's export button depends on faustservice, which sometimes does not answer. The lab compiles the guide's code with libfaust in WebAssembly and builds the same instrument as faust2wasm: since the code has “gate”, it is polyphonic (16 voices) with dsp-module.wasm, mixer-module.wasm, the interface JSON and the templates, plus the computer keyboard (the template only listens to MIDI). The .zip is read back: every file is there and its CRC matches.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/faust_exportar.test.ts",
+   "titulo_es": "sin «gate» sale mono, y si no compila devuelve el error real",
+   "titulo_en": "Without “gate” it is mono, and if it does not compile it returns the real error",
+   "referencia": "Guía G12 pasos 1 y 8 || Guide G12 steps 1 and 8",
+   "es": "El programa del paso 1 (sierra con freq y gain, sin botón) se exporta monofónico, sin mixer-module.wasm. Un código con un error de sintaxis no produce .zip y devuelve el mensaje del compilador, para que el estudiante lo corrija.",
+   "en": "The step 1 program (saw with freq and gain, no button) is exported mono, without mixer-module.wasm. Code with a syntax error produces no .zip and returns the compiler's message, so the student can fix it.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/faust_exportar.test.ts",
+   "titulo_es": "detecta la polifonía y personaliza las plantillas",
+   "titulo_en": "Detects polyphony and customises the templates",
+   "referencia": "copyWebStandaloneAssets (@grame/faustwasm) || copyWebStandaloneAssets",
+   "es": "Un control «gate» (button o checkbox) pide polifonía; si «gate» solo aparece en un comentario, no. Los reemplazos son los de faust2wasm: nombre, fecha de versión de la caché y 16 voces. Los archivos del .zip llevan la fecha del día: con fecha 0 (1980) el navegador seguía usando la copia vieja al volver a exportar.",
+   "en": "A “gate” control (button or checkbox) asks for polyphony; if “gate” only appears in a comment, it does not. The replacements are faust2wasm's: name, cache version date and 16 voices. The .zip entries carry today's date: with date 0 (1980) the browser kept using the old copy after re-exporting.",
+   "ok": true
+  },
+  {
    "archivo": "pruebas/guias.test.ts",
    "titulo_es": "están las 25 guías y cada ficha la cubre una sola",
    "titulo_en": "All 25 guides exist and each card is covered by exactly one",
@@ -739,6 +766,141 @@
    "referencia": "GUIAS_SEMANA de src/contenido/guias/semanas.ts; PIAA v2.1, VII y Anexo A || GUIAS_SEMANA in src/contenido/guias/semanas.ts; PIAA v2.1, VII and Annex A",
    "es": "El PIAA, el plan y el estado citan cuántas guías son obligatorias; antes decían 19 y 6, pero el mapa tiene 18 obligatorias (Jamtaba y Stable Audio Open solo con el video E) y 7 de ampliación. La prueba ata la cifra al mapa.",
    "en": "The PIAA, the plan and the status file quote how many guides are required; they used to say 19 and 6, but the map has 18 required (Jamtaba and Stable Audio Open with the E video only) and 7 optional. The test ties the figure to the map.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/respuesta_oculta.test.ts",
+   "titulo_es": "con un intento fallido no se muestra «qué revisa» (la solución); al acertar, sí",
+   "titulo_en": "A failed attempt does not show 'what it checks' (the solution); a correct one does",
+   "referencia": "Revisión del 10-12-2026 en el navegador: u01-e2 «Ordena los hitos» mostraba al fallar «Que el orden sea: Soundtracker (1987), Cubase (1989)…»; componente Resultados de src/ui/Ejercicio.tsx || Browser review of 10-12-2026: u01-e2 'Order the milestones' showed on failure 'That the order is: Soundtracker (1987), Cubase (1989)…'; Resultados component in src/ui/Ejercicio.tsx",
+   "es": "Si la corrección dice la respuesta al primer fallo, el estudiante solo tiene que copiarla en el segundo intento y el ejercicio no mide nada. La prueba dibuja el bloque de resultados con un criterio fallido y exige que no aparezca el texto de «qué revisa» (que trae la solución) y sí el «por qué importa». Luego lo dibuja con todo correcto y exige que aparezca la explicación completa.",
+   "en": "If the check reveals the answer on the first failure, the student just copies it on the second try and the exercise measures nothing. The test renders the results block with a failed criterion and requires that the 'what it checks' text (which holds the solution) is absent and the 'why it matters' is present. Then it renders it with everything correct and requires the full explanation.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/revision_1012.test.ts",
+   "titulo_es": "las rampas de entrada y salida empiezan y terminan en silencio",
+   "titulo_en": "Fade-in and fade-out ramps start and end in silence",
+   "referencia": "src/motor/motor.ts (fundirEntrada, fundirSalida); revisión en el navegador del 10-12-2026 || src/motor/motor.ts (fundirEntrada, fundirSalida); browser review of 2026-12-10",
+   "es": "Parar un bucle de una escena, un patrón o una mezcla cortaba la onda en seco y sonaba un clic. Ahora el volumen entra desde 0 en 5 ms y sale hasta 0 en 25 ms antes de detener la fuente: se comprueba que la entrada parte de 0 y llega al volumen pedido, y que la salida parte del valor actual, llega a 0 y devuelve el instante en que ya hay silencio.",
+   "en": "Stopping a scene loop, a pattern or a mix cut the wave abruptly and clicked. Now the volume rises from 0 in 5 ms and falls to 0 in 25 ms before the source stops: it checks that the fade-in starts at 0 and reaches the requested volume, and that the fade-out starts at the current value, reaches 0 and returns the moment of silence.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/revision_1012.test.ts",
+   "titulo_es": "motor.tocar entra con rampa y, al parar, la fuente se detiene cuando ya es silencio (no en seco)",
+   "titulo_en": "motor.tocar fades in and, when stopped, the source stops once silent (not abruptly)",
+   "referencia": "src/motor/motor.ts (arrancar, turno); AudioBufferSourceNode.stop(when) de Web Audio || src/motor/motor.ts (arrancar, turno); Web Audio AudioBufferSourceNode.stop(when)",
+   "es": "Con un AudioContext de prueba se toca un audio y luego se para (como Pausa o cambiar de página). La ganancia debe empezar en 0 y la fuente debe recibir stop() con un instante 25 ms posterior al actual, después de la rampa a 0. Antes se llamaba stop() sin tiempo, a mitad de onda.",
+   "en": "With a test AudioContext a sound is played and then stopped (like Pause or changing page). The gain must start at 0 and the source must receive stop() with a time 25 ms after now, after the ramp to 0. Before, stop() was called with no time, mid-wave.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/revision_1012.test.ts",
+   "titulo_es": "un video que empieza calla la plataforma y pausa los otros videos; pedir el turno pausa los videos",
+   "titulo_en": "A video that starts silences the platform and pauses the other videos; taking the sound turn pauses the videos",
+   "referencia": "src/ui/Video.tsx (alEmpezarVideo), src/motor/motor.ts (callar, pedir, pausarVideos); semana 1, pestaña Explicación || src/ui/Video.tsx (alEmpezarVideo), src/motor/motor.ts (callar, pedir, pausarVideos); week 1, Explanation tab",
+   "es": "En la semana 1 se reprodujo la explicación (voz del profesor) y, a la vez, el video de la guía: sonaban los dos encimados. Ahora, al empezar un video, motor.callar() suelta el turno de sonido y avisa a la explicación para que se pause, y los demás videos de la página se pausan (el que empieza no). Al revés, cuando un laboratorio o una escena piden el turno, los videos que suenan se pausan.",
+   "en": "In week 1 the explanation (the teacher's voice) and the guide video were played at the same time: both sounded on top of each other. Now, when a video starts, motor.callar() releases the sound turn and tells the explanation to pause, and the page's other videos pause (not the one starting). Conversely, when a lab or a scene takes the turn, playing videos pause.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/revision_1012.test.ts",
+   "titulo_es": "Alinear: cambiar de fuente o cargar una pista borra el residual viejo y el criterio ya no aprueba sin pistas",
+   "titulo_en": "Align: switching source or loading a track clears the old residual and the criterion no longer passes without tracks",
+   "referencia": "src/herramientas/alinear (cambiarFuente, conArchivo); criterio desfase_max_ms (u11) || src/herramientas/alinear (cambiarFuente, conArchivo); desfase_max_ms criterion (u11)",
+   "es": "En el navegador: se alineó la demostración (residual 0 ms) y se pasó a «Mis archivos» sin cargar nada; la pantalla seguía diciendo «Desfase residual 0 ms» y el estado guardaba residual_ms = 0, así que el ejercicio de la semana 11 con archivos propios se aprobaba sin pistas. Ahora cambiar de fuente o cargar una pista pone el ajuste en 0 y el residual en null, y el criterio pide cargar las dos pistas.",
+   "en": "In the browser: the demo was aligned (0 ms residual) and the source switched to “My files” without loading anything; the screen still said “Residual offset 0 ms” and the state kept residual_ms = 0, so the week 11 exercise with your own files passed without tracks. Now switching source or loading a track sets the adjustment to 0 and the residual to null, and the criterion asks for both tracks.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/revision_1012.test.ts",
+   "titulo_es": "Faust sin WebAssembly: exportar dice por qué no se puede, sin bajar el compilador ni las plantillas",
+   "titulo_en": "Faust without WebAssembly: exporting says why it can't, without downloading the compiler or the templates",
+   "referencia": "src/faust/exportar.ts (armarInstrumento, parámetro sinWasm); src/motor/sin_wasm.ts (FAUST_SIN_WASM) || src/faust/exportar.ts (armarInstrumento, sinWasm parameter); src/motor/sin_wasm.ts (FAUST_SIN_WASM)",
+   "es": "Compilar ya avisaba que Faust no funciona en el Modo de aislamiento de iOS, pero «Exportar instrumento web» intentaba cargar los 7 MB de libfaust y terminaba en un error técnico. Ahora, sin WebAssembly, devuelve el mismo aviso claro en los dos idiomas y no pide ninguna plantilla.",
+   "en": "Compiling already warned that Faust doesn't work in iOS Lockdown Mode, but “Export web instrument” tried to load the 7 MB libfaust and ended in a technical error. Now, without WebAssembly, it returns the same clear notice in both languages and requests no template.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/revision_1012.test.ts",
+   "titulo_es": "los tamaños de archivo usan coma decimal en español",
+   "titulo_en": "File sizes use a decimal comma in Spanish",
+   "referencia": "src/herramientas/comun/archivos.ts (formatoTamano); laboratorio Entrega || src/herramientas/comun/archivos.ts (formatoTamano); Delivery lab",
+   "es": "En el laboratorio Entrega, con la interfaz en español, el tamaño salía «1.7 MB» mientras todas las demás cifras usan coma. Ahora es «1,7 MB» en español y «1.7 MB» en inglés; los kB no cambian.",
+   "en": "In the Delivery lab, with the interface in Spanish, the size read “1.7 MB” while every other figure uses a comma. Now it is “1,7 MB” in Spanish and “1.7 MB” in English; kB are unchanged.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/revision_1012.test.ts",
+   "titulo_es": "el encabezado lleva «← Inicio TSPM» a la página común de los cursos, en los dos idiomas",
+   "titulo_en": "The header has “← TSPM home” to the courses' common page, in both languages",
+   "referencia": "src/App.tsx (URL_INICIO, .inicio-tspm), como OtrasPlataformas.tsx de PM; 00_Inicio_TSPM/sitio || src/App.tsx (URL_INICIO, .inicio-tspm), like PM's OtrasPlataformas.tsx; 00_Inicio_TSPM/sitio",
+   "es": "Los demás cursos tienen en el encabezado el enlace «← Inicio TSPM» a https://hectorfabiotorresc.github.io/. La plataforma de PPM no lo tenía en el disco: se agregó en la barra de todas las páginas, en la misma pestaña, con su estilo y blanco táctil de 44 px en el teléfono.",
+   "en": "The other courses have the “← TSPM home” link to https://hectorfabiotorresc.github.io/ in the header. PPM's platform did not have it on disk: it was added to the bar of every page, same tab, with its style and a 44 px touch target on phones.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/revision_1012.test.ts",
+   "titulo_es": "los laboratorios no se salen del ancho del teléfono por un selector o un fieldset largo",
+   "titulo_en": "Labs do not overflow the phone width because of a long select or fieldset",
+   "referencia": "src/estilos.css (.herramienta, .herramienta fieldset, .selector); semana 2 a 375 px (laboratorio de licencias) || src/estilos.css (.herramienta, .herramienta fieldset, .selector); week 2 at 375 px (licenses lab)",
+   "es": "A 375 px las páginas de práctica, ejercicios y producto de la semana 2 se desplazaban a los lados: el selector «Licencia de la obra» (opción «Todos los derechos / All rights reserved») ensanchaba la columna del laboratorio, y en el de IA lo hacía el fieldset. La columna ahora es minmax(0, 1fr), los fieldset y selectores no tienen ancho mínimo y nunca pasan del 100 %.",
+   "en": "At 375 px week 2's practice, exercises and product pages scrolled sideways: the “Work license” select (option “All rights reserved”) widened the lab column, and in the AI lab the fieldset did. The column is now minmax(0, 1fr), fieldsets and selects have no minimum width and never exceed 100%.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/revision_1012.test.ts",
+   "titulo_es": "las pestañas de la semana y de la guía son navegación con aria-current, no un tablist sin paneles",
+   "titulo_en": "Week and guide tabs are navigation with aria-current, not a tablist without panels",
+   "referencia": "WAI-ARIA 1.2 (role=tab exige tabpanel y flechas); src/ui/Unidad.tsx, src/ui/Guia.tsx, laboratorios latencia y licencias || WAI-ARIA 1.2 (role=tab requires tabpanel and arrow keys); src/ui/Unidad.tsx, src/ui/Guia.tsx, latency and licenses labs",
+   "es": "Las pestañas eran enlaces con role=tab dentro de un tablist, sin panel asociado ni manejo de flechas: un lector de pantalla anunciaba pestañas que no se comportan como tales, y en los laboratorios los botones tenían a la vez role=tab y aria-pressed. Ahora son enlaces con aria-current=\"page\" (el estilo es el mismo) y botones con aria-pressed dentro de un grupo con nombre.",
+   "en": "The tabs were links with role=tab inside a tablist, with no associated panel or arrow-key handling: a screen reader announced tabs that do not behave as such, and in the labs the buttons had both role=tab and aria-pressed. Now they are links with aria-current=\"page\" (same style) and buttons with aria-pressed inside a named group.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/revision_1012.test.ts",
+   "titulo_es": "el nodo de Faust se apaga con rampa y el núcleo se pide con la base del documento",
+   "titulo_en": "The Faust node fades out and the core is requested with the document base",
+   "referencia": "src/herramientas/faust/index.tsx (apagar con fundirSalida); src/motor/nucleo.ts (bytesPorDefecto) || src/herramientas/faust/index.tsx (stop with fundirSalida); src/motor/nucleo.ts (bytesPorDefecto)",
+   "es": "Dos arreglos que no se pueden ejecutar en Node (necesitan un AudioWorklet o un documento incrustado), revisados en el código: el botón Parar de Faust desconectaba el nodo en seco (clic) y ahora baja la ganancia con fundirSalida antes de soltarlo; y el núcleo se pedía con location.href como base, que en una página incrustada (about:srcdoc) no es una dirección y daba «Invalid URL»; ahora usa document.baseURI, como las muestras y la narración.",
+   "en": "Two fixes that cannot run in Node (they need an AudioWorklet or an embedded document), checked in the code: Faust's Stop button disconnected the node abruptly (click) and now lowers the gain with fundirSalida before releasing it; and the core was requested with location.href as base, which in an embedded page (about:srcdoc) is not an address and gave “Invalid URL”; it now uses document.baseURI, like the samples and the narration.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/revision_contenido.test.ts",
+   "titulo_es": "ninguna dirección usa un dominio u organización que ya redirige a otro",
+   "titulo_en": "No address uses a domain or organization that now redirects elsewhere",
+   "referencia": "curl -IL del 10-12-2026: jamulus.io → jamulus.app; github.com/ace-step y huggingface.co/ACE-Step → ACE-Music; comfyanonymous/ComfyUI → Comfy-Org/ComfyUI; pinokio.computer → pinokio.co; libreqos.io → libreqos.com; creativecommons.org/use-remix/attribution → entrada de blog; ai.google.dev/…/lyria-realtime-exp → aistudio.google.com || curl -IL on 2026-12-10: same redirects",
+   "es": "Una dirección que redirige hoy puede romperse mañana, y la de Creative Commons ya lleva a otra página (un artículo de blog en vez de la guía de atribución). El curso debe enlazar la dirección oficial vigente de cada herramienta.",
+   "en": "An address that redirects today may break tomorrow, and the Creative Commons one already leads to a different page (a blog post instead of the attribution guide). The course must link each tool's current official address.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/revision_contenido.test.ts",
+   "titulo_es": "las licencias que estaban «por confirmar» quedan con el dato verificado",
+   "titulo_en": "Licenses that were “to be confirmed” now carry the verified value",
+   "referencia": "API de GitHub y archivos LICENSE/COPYING (10-12-2026): gridsound/daw AGPL-3.0; grame-cncm/faustide COPYING.txt LGPL-2.1 o posterior; IAHispano/Applio MIT; johnnesky/beepbox MIT; Brotherta/wam-studio MIT; sebpiq/WebPd LGPL-3.0; steveseguin/vdo.ninja AGPL-3.0; pkalogiros/AudioMass MIT; Faircamp Cargo.toml AGPL-3.0-or-later; Hugging Face google/magenta-realtime-2 y -3: cc-by-4.0 || GitHub API and LICENSE/COPYING files (2026-12-10), same values",
+   "es": "El curso enseña a leer licencias: una ficha con «confirmar» o con una licencia equivocada (Faust IDE figuraba como GPL y es LGPL) contradice lo que se le pide al estudiante en el laboratorio de licencias.",
+   "en": "The course teaches how to read licenses: a sheet saying “confirm” or showing a wrong license (Faust IDE was listed as GPL and is LGPL) contradicts what the student is asked to do in the license lab.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/revision_contenido.test.ts",
+   "titulo_es": "Jamtaba se presenta como lo que es: sin licencia declarada y sin mantenimiento",
+   "titulo_en": "Jamtaba is presented as it is: no declared license and unmaintained",
+   "referencia": "API de GitHub (10-12-2026): elieserdejesus/JamTaba sin licencia, última versión v2.1.16 del 30-08-2020 || GitHub API (2026-12-10): no license, latest release v2.1.16 of 2020-08-30",
+   "es": "Ninguna semana ni ficha debe llamar «abierto» a Jamtaba: sin licencia el código no da permisos de reutilización. Y el estudiante debe saber que instala un programa de 2020 sin actualizaciones. Si se cambia de cliente es decisión del profesor.",
+   "en": "No week or sheet should call Jamtaba “open”: without a license the code grants no reuse rights. And students should know they are installing a 2020 program with no updates. Changing the client is the teacher's decision.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/revision_contenido.test.ts",
+   "titulo_es": "las semanas 8 y 16 declaran los RA del Anexo A del PIAA",
+   "titulo_en": "Weeks 8 and 16 declare the learning outcomes of PIAA Annex A",
+   "referencia": "01_PIAA/PIAA_Plataformas_de_Produccion_Musical_propuesta.md, Anexo A: semana 8 «RA1, RA2, RA3, RA5, RA7»; semana 16 «RA7 (y RA4, RA5)» || PIAA Annex A: week 8 RA1, RA2, RA3, RA5, RA7; week 16 RA7 (and RA4, RA5)",
+   "es": "El parcial y el proyecto final evalúan resultados que el PIAA les asigna; si la semana declara menos, el informe y Moodle no los cuentan como evaluados.",
+   "en": "The midterm and the final project assess outcomes the PIAA assigns to them; if the week declares fewer, the report and Moodle do not count them as assessed.",
    "ok": true
   },
   {
