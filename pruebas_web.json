@@ -1,6 +1,6 @@
 {
- "fecha": "2026-12-10T13:31:02.854Z",
- "total": 165,
+ "fecha": "2026-12-11T01:55:22.270Z",
+ "total": 166,
  "fallos": 0,
  "pruebas": [
   {
@@ -730,6 +730,15 @@
    "referencia": "plataformas.py (TSPM_Narracion_voz_profesor_EN): un clip por texto, clave FNV-1a; ritmo de lectura en voz alta, 8 a 24 caracteres por segundo || plataformas.py (TSPM_Narracion_voz_profesor_EN): one clip per text, FNV-1a key; reading-aloud pace, 8 to 24 characters per second",
    "es": "La explicación busca la voz por la huella de su texto. Si alguien cambia una frase y no genera el clip nuevo, ese paso queda mudo; esta prueba lo avisa. También revisa que la duración corresponda al largo del texto: un clip cortado o con un silencio largo se sale de 5 a 28 caracteres por segundo (margen amplio porque números y fórmulas se leen con más palabras de las que se escriben). Un texto corregido cuyo clip todavía no se ha grabado se anota en «pendientes» del manifiesto: la prueba lo deja pasar solo si de verdad no tiene clip, si la clave corresponde a un texto actual y si no hay más de seis. Al instalar los clips nuevos el manifiesto se reescribe y la lista desaparece.",
    "en": "The explanation finds its voice by the fingerprint of its text. If someone edits a sentence without generating the new clip, that step goes silent; this test reports it. It also checks that the length matches the text: a truncated clip or one with a long silence falls outside 5 to 28 characters per second (a wide margin, because numbers and formulas are read with more words than they are written with). A corrected text whose clip has not been recorded yet is listed under “pendientes” in the manifest: the test lets it through only if it really has no clip, if the key belongs to a current text, and if there are no more than six. Installing the new clips rewrites the manifest and the list disappears.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/narracion.test.ts",
+   "titulo_es": "cada explicación en español tiene su clip con la voz del profesor y dura lo que se tarda en leerla",
+   "titulo_en": "Every Spanish explanation has its clip in the professor's voice, as long as it takes to read it",
+   "referencia": "explicaciones_es.py (Narracion_voz_profesor_PPM, 10-12-2026): un clip por texto en public/narracion/es, misma clave FNV-1a que el inglés; ritmo de lectura en voz alta || explicaciones_es.py (Narracion_voz_profesor_PPM, 10-12-2026): one clip per text in public/narracion/es, same FNV-1a key as English; reading-aloud pace",
+   "es": "Desde el 10-12-2026 la explicación en español también habla con la voz del profesor. La plataforma busca el clip por la huella del texto en español, así que si alguien corrige una frase sin volver a grabarla ese paso queda mudo; esta prueba lo avisa. Como en inglés, la duración tiene que corresponder al largo del texto (5 a 28 caracteres por segundo): un clip cortado o con un silencio largo se sale de ese margen. En español no hay alias de ortografía: cada texto tiene su propio clip.",
+   "en": "Since 10-12-2026 the Spanish explanation also speaks in the professor's voice. The platform looks up the clip by the fingerprint of the Spanish text, so if someone corrects a sentence without recording it again, that step goes silent; this test reports it. As in English, the length must match the text (5 to 28 characters per second): a truncated clip or one with a long silence falls outside that range. Spanish has no spelling aliases: every text has its own clip.",
    "ok": true
   },
   {
