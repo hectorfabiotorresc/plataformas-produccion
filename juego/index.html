@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Gira Remota · Plataformas de Producción Musical TSPM</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0b0f17; color: #e6e9f0; font-family: system-ui, sans-serif; overflow: hidden; }
+    #marco { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    #unity-canvas { width: 100%; height: 100%; background: #0b0f17; display: block; outline: none; }
+    #carga { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(420px, 80vw); text-align: center; }
+    #carga h1 { font-size: 28px; margin: 0 0 6px; }
+    #carga p { color: #9aa4b8; margin: 0 0 18px; }
+    #riel { height: 8px; background: #121826; border: 1px solid #26304a; border-radius: 6px; overflow: hidden; }
+    #lleno { height: 100%; width: 0; background: #f2a541; transition: width .15s; }
+    #error { color: #f87171; margin-top: 14px; display: none; }
+  </style>
+</head>
+<body>
+  <div id="marco"><canvas id="unity-canvas" tabindex="-1"></canvas></div>
+  <div id="carga"><h1 id="titulo">Gira Remota</h1><p id="lema">Cargando el juego…</p><div id="riel"><div id="lleno"></div></div><p id="error"></p></div>
+  <script src="Build/web.loader.js"></script>
+  <script>
+    var en = (new URLSearchParams(location.search).get("lang") || navigator.language || "es").slice(0, 2) === "en";
+    if (en) { document.documentElement.lang = "en"; document.getElementById("titulo").textContent = "Remote Tour"; document.getElementById("lema").textContent = "Loading the game…"; }
+    var canvas = document.getElementById("unity-canvas");
+    createUnityInstance(canvas, {
+      dataUrl: "Build/web.data",
+      frameworkUrl: "Build/web.framework.js",
+      codeUrl: "Build/web.wasm",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "TSPM",
+      productName: "Gira Remota",
+      productVersion: "1.0.0",
+      matchWebGLToCanvasSize: true
+    }, function (p) { document.getElementById("lleno").style.width = Math.round(p * 100) + "%"; })
+    .then(function (instancia) { document.getElementById("carga").style.display = "none"; window.giraRemota = instancia; canvas.focus(); })
+    .catch(function (e) { var x = document.getElementById("error"); x.style.display = "block"; x.textContent = (en ? "The game could not start: " : "El juego no pudo empezar: ") + e; });
+    canvas.addEventListener("pointerdown", function () { canvas.focus(); });
+  </script>
+</body>
+</html>

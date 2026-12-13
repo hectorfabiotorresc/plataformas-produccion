@@ -1,0 +1,128 @@
+{
+    "juego": "Gira Remota",
+    "fecha": "2026-12-13T00:10:03Z",
+    "total": 15,
+    "fallos": 0,
+    "pruebas": [
+        {
+            "nombre": "Presupuesto de latencia igual al del núcleo",
+            "que": "Que el retraso de boca a oído que muestra el juego (total, las seis partes, el veredicto y la distancia máxima) sea el mismo que calcula el núcleo en 12 configuraciones, entre ellas las de los seis conciertos.",
+            "referencia": "Núcleo C++ del curso (nucleo/include/ppm/red.hpp y ninjam.hpp), respuestas de `ppm llamar` guardadas en Assets/Editor/referencia_nucleo.json · op latencia.presupuesto",
+            "por_que": "El juego y el laboratorio de latencia de la semana 10 deben dar el mismo número; si no, el estudiante aprendería dos reglas distintas.",
+            "detalle": "",
+            "ok": true
+        },
+        {
+            "nombre": "Búfer de jitter igual al del núcleo, paquete por paquete",
+            "que": "Que la simulación del búfer de jitter dé exactamente los mismos huecos, paquetes perdidos y paquetes tardíos que el núcleo, con la misma semilla, en 8 redes distintas.",
+            "referencia": "Núcleo C++ del curso (nucleo/include/ppm/red.hpp y ninjam.hpp), respuestas de `ppm llamar` guardadas en Assets/Editor/referencia_nucleo.json · op latencia.simular (generador PCG32 y logaritmo propios del núcleo, pasados a C#)",
+            "por_que": "Los cortes que se oyen en el concierto salen de esta simulación. Si el generador aleatorio o el logaritmo difirieran en un bit, los huecos caerían en otros paquetes.",
+            "detalle": "",
+            "ok": true
+        },
+        {
+            "nombre": "Deriva de tempo igual a la del núcleo",
+            "que": "Que el tempo al final de cada compás, cuando dos músicos se siguen con retraso, sea el del núcleo en 6 casos (de 5 a 78 ms).",
+            "referencia": "Núcleo C++ del curso (nucleo/include/ppm/red.hpp y ninjam.hpp), respuestas de `ppm llamar` guardadas en Assets/Editor/referencia_nucleo.json · op latencia.tempo · modelo T(n+1) = T(n) + 0,03 · (retraso − 10 ms), de Chafe, Cáceres y Gurevich (2010)",
+            "por_que": "En el juego la música de verdad se vuelve más lenta con la latencia. Tiene que caer lo mismo que en el laboratorio «tocar con retraso».",
+            "detalle": "",
+            "ok": true
+        },
+        {
+            "nombre": "Intervalo de NINJAM igual al del núcleo",
+            "que": "Que la duración del intervalo (BPI × 60 ÷ BPM) coincida con el núcleo en 5 casos.",
+            "referencia": "Núcleo C++ del curso (nucleo/include/ppm/red.hpp y ninjam.hpp), respuestas de `ppm llamar` guardadas en Assets/Editor/referencia_nucleo.json · op ninjam.intervalo",
+            "por_que": "Es la cuenta que el estudiante hace en el concierto de Madrid y en el ejercicio u12-e1.",
+            "detalle": "",
+            "ok": true
+        },
+        {
+            "nombre": "Logaritmo propio frente al de la biblioteca",
+            "que": "Que el logaritmo natural pasado desde el núcleo (serie con 12 términos) coincida con Math.Log en 2000 valores entre 1e-9 y 1e9.",
+            "referencia": "System.Math.Log de .NET (IEEE 754), con tolerancia relativa de 1e-12",
+            "por_que": "El retraso aleatorio de cada paquete es −jitter · ln(1 − u). Un logaritmo mal pasado cambiaría todos los huecos.",
+            "detalle": "",
+            "ok": true
+        },
+        {
+            "nombre": "Más búfer de jitter nunca da más huecos",
+            "que": "Que, en las cuatro redes del juego y con los seis búferes de audio, subir un paquete el búfer de jitter no aumente los huecos previstos.",
+            "referencia": "Propiedad del modelo del núcleo: los números aleatorios no dependen del tamaño del búfer (red.hpp, simularJitter)",
+            "por_que": "El jugador aprende que el búfer de jitter cambia cortes por retraso. Si un paquete más pudiera dar más cortes, la regla sería falsa.",
+            "detalle": "",
+            "ok": true
+        },
+        {
+            "nombre": "Distancias entre ciudades",
+            "que": "Que la distancia en línea recta entre Manizales y cada ciudad de la gira, calculada con la fórmula del semiverseno, coincida con la ley esférica de los cosenos.",
+            "referencia": "Dos fórmulas independientes de la distancia sobre una esfera de 6371 km de radio, con las coordenadas de cada ciudad (tolerancia de 1 m)",
+            "por_que": "La propagación (5 µs por km × 1,5) sale de esta distancia: un error aquí cambiaría el veredicto de México y de Madrid.",
+            "detalle": "",
+            "ok": true
+        },
+        {
+            "nombre": "Cada concierto empieza con un problema",
+            "que": "Que con los ajustes iniciales de cada concierto no se puedan sacar tres estrellas ni tocando todas las notas perfectas.",
+            "referencia": "Búsqueda con las reglas del juego (Reglas.Pronosticar y el público de un concierto perfecto)",
+            "por_que": "Si los ajustes de fábrica ya sirvieran, el jugador pasaría sin decidir nada y no aprendería el tema del concierto.",
+            "detalle": "",
+            "ok": true
+        },
+        {
+            "nombre": "Cada concierto tiene solución",
+            "que": "Que en cada concierto exista al menos una combinación de ajustes con la que, tocando todas las notas perfectas, se obtienen tres estrellas; y que con al menos una de cada cinco combinaciones no se apruebe.",
+            "referencia": "Búsqueda exhaustiva sobre todas las opciones que ofrece la pantalla de preparación de cada concierto",
+            "por_que": "Un concierto imposible frustra y uno que se pasa con cualquier ajuste no enseña.",
+            "detalle": "",
+            "ok": true
+        },
+        {
+            "nombre": "México no baja de 25 ms",
+            "que": "Que en el concierto de Ciudad de México ninguna combinación de ajustes llegue al veredicto «junto», y que alguna llegue a «difícil».",
+            "referencia": "Presupuesto del núcleo con la distancia Manizales–Ciudad de México: solo la propagación (km × 1,5 × 5 µs) pasa de 23 ms",
+            "por_que": "Es la lección del concierto: la distancia no se negocia. Si algún ajuste diera «junto», el juego enseñaría algo falso.",
+            "detalle": "",
+            "ok": true
+        },
+        {
+            "nombre": "Madrid: en vivo es imposible y el intervalo debe calzar con la frase",
+            "que": "Que en el concierto de Madrid el modo en tiempo real dé siempre «imposible», que con intervalos de 8 y 16 pulsos la frase calce y que con 6 y 12 no.",
+            "referencia": "Presupuesto del núcleo (8000 km dan 60 ms de viaje) y la frase del tema, que dura 8 pulsos",
+            "por_que": "NINJAM funciona cuando el intervalo es múltiplo de la frase. Es lo que el estudiante debe descubrir en este concierto.",
+            "detalle": "",
+            "ok": true
+        },
+        {
+            "nombre": "Festival: el servidor va cerca de los músicos",
+            "que": "Que en el trío con servidor solo el servidor de Bogotá permita el veredicto «junto», y que Miami y São Paulo no lo permitan con ningún ajuste.",
+            "referencia": "Presupuesto del núcleo con la suma de los dos tramos (músico → servidor → músico) del par más lejano",
+            "por_que": "Es la decisión que se toma al montar un servidor de Jamulus para el ensayo de la semana 10.",
+            "detalle": "",
+            "ok": true
+        },
+        {
+            "nombre": "La partitura se puede tocar",
+            "que": "Que las notas del jugador estén ordenadas, dentro de los 8 compases, sobre corcheas, y que en un mismo carril no haya dos a menos de media negra.",
+            "referencia": "La partitura de Reglas.Partitura (bombo y caja de un patrón de rock a corcheas)",
+            "por_que": "Dos notas del mismo carril demasiado juntas no se pueden tocar con una sola tecla al tempo del concierto más rápido (108 bpm).",
+            "detalle": "",
+            "ok": true
+        },
+        {
+            "nombre": "Estrellas: los umbrales suben y el aprobado es la mitad del público",
+            "que": "Que en los seis conciertos los umbrales de una, dos y tres estrellas vayan en orden, que el primero sea 50 % del público y que el tercero no pase del tope del concierto.",
+            "referencia": "Reglas.Umbrales y Reglas.Tope (junto 100 %, difícil 75 %, imposible 45 %)",
+            "por_que": "En México lo mejor posible es «difícil»: las tres estrellas tienen que poder alcanzarse con ese tope.",
+            "detalle": "",
+            "ok": true
+        },
+        {
+            "nombre": "El sonido del concierto",
+            "que": "Que la pista de cada concierto, con sus ajustes iniciales, no sea silencio, no sature (pico ≤ 0,9), no tenga valores inválidos y dure lo que duran sus pulsos; y que los huecos marcados sean los de la simulación.",
+            "referencia": "Sintesis.Render a 44,1 kHz frente a Reglas.TiemposDePulso y Ppm.Red.SimularJitter",
+            "por_que": "Lo que el jugador oye tiene que corresponder a lo que el presupuesto y la simulación dicen.",
+            "detalle": "",
+            "ok": true
+        }
+    ]
+}

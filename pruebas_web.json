@@ -1,6 +1,6 @@
 {
- "fecha": "2026-12-11T01:55:22.270Z",
- "total": 166,
+ "fecha": "2026-12-13T00:10:46.396Z",
+ "total": 169,
  "fallos": 0,
  "pruebas": [
   {
@@ -595,6 +595,33 @@
    "referencia": "regla del disco exFAT del proyecto (NFD/NFC) y nombres que Moodle conserva || the project's exFAT disk rule (NFD/NFC) and names Moodle keeps",
    "es": "«María José Núñez» descarga informe_PPM_Maria_Jose_Nunez_2026-12-01.json: sin tildes ni espacios, con la fecha. Así el archivo no cambia de nombre al pasar por Moodle o por un disco exFAT, y el tutor los ordena por estudiante.",
    "en": "“María José Núñez” downloads informe_PPM_Maria_Jose_Nunez_2026-12-01.json: no accents or spaces, with the date. So the file keeps its name through Moodle or an exFAT disk, and the tutor can sort them by student.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/juego.test.ts",
+   "titulo_es": "el juego compilado está completo y sin compresión",
+   "titulo_en": "the built game is complete and uncompressed",
+   "referencia": "Salida de Unity (Build/*.loader.js, *.framework.js, *.wasm, *.data) y GitHub Pages, que no envía Content-Encoding || Unity output (Build/*.loader.js, *.framework.js, *.wasm, *.data) and GitHub Pages, which sends no Content-Encoding",
+   "es": "Comprueba que public/juego tiene index.html y los cuatro archivos de Unity, sin .br ni .gz: comprimidos no cargarían en GitHub Pages y el estudiante vería una pantalla negra.",
+   "en": "Checks that public/juego has index.html and Unity's four files, with no .br or .gz: compressed files would not load on GitHub Pages and the student would see a black screen.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/juego.test.ts",
+   "titulo_es": "las pruebas explicadas del juego pasaron",
+   "titulo_en": "the game's explained checks passed",
+   "referencia": "public/juego/pruebas_juego.json, escrito por Unity (Assets/Editor/Pruebas.cs) al comparar el juego con el núcleo C++ || public/juego/pruebas_juego.json, written by Unity (Assets/Editor/Pruebas.cs) when comparing the game with the C++ core",
+   "es": "Lee el informe de pruebas del juego: debe haber al menos 15, ninguna fallida, y cada una con qué comprueba, referencia y por qué importa. Así el juego no se publica con fórmulas distintas a las del curso.",
+   "en": "Reads the game's test report: there must be at least 15, none failing, each with what it checks, its reference and why it matters. This keeps the game from shipping with formulas that differ from the course's.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/juego.test.ts",
+   "titulo_es": "la página lee el avance del juego y descarta datos extraños",
+   "titulo_en": "the page reads the game's progress and discards odd data",
+   "referencia": "Forma del avance que guarda el juego (Assets/Scripts/Juego/Puente.cs: seis conciertos, de 0 a 3 estrellas) || Shape of the progress the game saves (Assets/Scripts/Juego/Puente.cs: six gigs, 0 to 3 stars)",
+   "es": "Un avance válido se lee tal cual; uno dañado, incompleto o con valores fuera de rango se toma como sin avance o se recorta. La página no debe romperse por lo que haya en el almacenamiento del navegador.",
+   "en": "Valid progress is read as is; damaged, incomplete or out-of-range progress counts as none or is clamped. The page must not break because of what the browser storage holds.",
    "ok": true
   },
   {
