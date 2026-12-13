@@ -1,6 +1,6 @@
 {
- "fecha": "2026-12-13T00:10:46.396Z",
- "total": 169,
+ "fecha": "2026-12-13T17:29:08.205Z",
+ "total": 172,
  "fallos": 0,
  "pruebas": [
   {
@@ -955,6 +955,33 @@
    "referencia": "Lectura de src/motor/nucleo.ts, src/motor/sin_wasm.ts, src/main.tsx y src/faust/compilador.ts; public/nucleo/sin_wasm.js ejecutado en un ámbito que sí tiene WebAssembly || Reading src/motor/nucleo.ts, src/motor/sin_wasm.ts, src/main.tsx and src/faust/compilador.ts; public/nucleo/sin_wasm.js run in a scope that has WebAssembly",
    "es": "La copia en JavaScript pesa unos 2,6 MB: solo debe bajar en los navegadores sin WebAssembly. cargarNucleo prepara el respaldo justo antes de instanciar ppm.wasm; el laboratorio de Faust, que sin WebAssembly no puede compilar, lo dice en vez de fallar; en un navegador normal sin_wasm.js no toca nada; y una franja explica cómo excluir el sitio del Modo de aislamiento, que devuelve la velocidad normal.",
    "en": "The JavaScript copy weighs about 2.6 MB: it should only download in browsers without WebAssembly. cargarNucleo prepares the fallback right before instantiating ppm.wasm; the Faust lab, which cannot compile without WebAssembly, says so instead of failing; in a normal browser sin_wasm.js touches nothing; and a bar explains how to exclude the site from Lockdown Mode, which brings back normal speed.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/video_explicativo.test.ts",
+   "titulo_es": "cada una de las 16 semanas tiene su video, en español e inglés, con y sin la voz del profesor",
+   "titulo_en": "Each of the 16 weeks has its explainer video, in Spanish and English, with and without the teacher's voice",
+   "referencia": "src/ui/VideoExplicativo.tsx (urlExplicativo, urlSubtitulos); nombres de videos/explicativos/herramientas/videos_web.py; 03_Videos_explicativos_ES_EN/Indice_de_videos.md || src/ui/VideoExplicativo.tsx (urlExplicativo, urlSubtitulos); names from videos/explicativos/herramientas/videos_web.py; 03_Videos_explicativos_ES_EN/Indice_de_videos.md",
+   "es": "La web arma la dirección del video con el número de la semana y el idioma de la página. Si un nombre no coincidiera con el de la carpeta publicada (es/PPM-E07.mp4, es/PPM-E07_voz.mp4, en/PPM-E07_voice.mp4 y los .vtt), el estudiante vería un recuadro vacío. Se comprueban las 16 semanas del curso y las cuatro versiones de cada una.",
+   "en": "The web builds the video address from the week number and the page language. If a name did not match the published folder (es/PPM-E07.mp4, es/PPM-E07_voz.mp4, en/PPM-E07_voice.mp4 and the .vtt files), the student would see an empty box. All 16 weeks and the four versions of each are checked.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/video_explicativo.test.ts",
+   "titulo_es": "sin dirección de videos (o fuera de las semanas 1–16) no hay video y la semana conserva la explicación animada",
+   "titulo_en": "With no video address (or outside weeks 1–16) there is no video and the week keeps the animated explanation",
+   "referencia": "src/ui/VideoExplicativo.tsx (hayExplicativo) y src/ui/Unidad.tsx (pestaña Explicación); VITE_VIDEOS_EXPL_BASE en ESTADO.md || src/ui/VideoExplicativo.tsx (hayExplicativo) and src/ui/Unidad.tsx (Explanation tab); VITE_VIDEOS_EXPL_BASE in ESTADO.md",
+   "es": "Los videos se alojan fuera del sitio. Si la web se compila sin VITE_VIDEOS_EXPL_BASE, o si un video no carga, la semana no puede quedarse sin explicación: debe mostrar la explicación animada de siempre. Se comprueba la decisión (hayExplicativo) y que la página de la semana tenga las dos ramas: video con la animada plegada, o solo la animada.",
+   "en": "The videos are hosted outside the site. If the web is built without VITE_VIDEOS_EXPL_BASE, or a video fails to load, the week must not be left without an explanation: it must show the usual animated explanation. It checks the decision (hayExplicativo) and that the week page has both branches: video with the animated one folded, or the animated one alone.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/video_explicativo.test.ts",
+   "titulo_es": "al empezar el video explicativo se calla lo que suene en la plataforma",
+   "titulo_en": "When the explainer video starts, whatever is sounding on the platform is silenced",
+   "referencia": "src/ui/VideoExplicativo.tsx (onPlay → alEmpezarVideo de src/ui/Video.tsx); revisión del 10-12-2026 (sonidos encimados) || src/ui/VideoExplicativo.tsx (onPlay → alEmpezarVideo from src/ui/Video.tsx); review of 2026-12-10 (overlapping sounds)",
+   "es": "En la revisión del 10-12 la voz de la explicación y un video sonaban encimados. El video explicativo usa la misma función que los videos de las guías para soltar el turno de sonido y pausar los demás videos; aquí se comprueba que el reproductor la llama al empezar y que marca la explicación como vista al terminar.",
+   "en": "In the 10 Dec review the explanation voice and a video sounded on top of each other. The explainer video uses the same function as the guide videos to release the sound turn and pause other videos; this checks that the player calls it on play and marks the explanation as seen when it ends.",
    "ok": true
   },
   {
