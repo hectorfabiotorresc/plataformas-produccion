@@ -781,7 +781,7 @@
    "archivo": "pruebas/previos.test.ts",
    "titulo_es": "los diez cursos anteriores aparecen en alguna semana y el proyecto final integra al menos cinco",
    "titulo_en": "All ten earlier courses appear in some week and the final project integrates at least five",
-   "referencia": "Programa TSPM: FUND, EAMB, EAMM, EAMA, ABA, COMP, DA, GM, CONS y PM; PIAA v2.1, unidad 7 || TSPM program: FUND, EAMB, EAMM, EAMA, ABA, COMP, DA, GM, CONS and PM; PIAA v2.1, unit 7",
+   "referencia": "Programa MPSD: FUND, EAMB, EAMM, EAMA, ABA, COMP, DA, GM, CONS y PM; PIAA v2.1, unidad 7 || MPSD program: FUND, EAMB, EAMM, EAMA, ABA, COMP, DA, GM, CONS and PM; PIAA v2.1, unit 7",
    "es": "Si un curso anterior no apareciera en ninguna semana, PPM lo ignoraría; si el proyecto final no reuniera varias competencias previas, no sería un cierre integrador.",
    "en": "If an earlier course appeared in no week, PPM would be ignoring it; if the final project did not bring several prior skills together, it would not be an integrating capstone.",
    "ok": true
@@ -869,11 +869,11 @@
   },
   {
    "archivo": "pruebas/revision_1012.test.ts",
-   "titulo_es": "el encabezado lleva «← Inicio TSPM» a la página común de los cursos, en los dos idiomas",
-   "titulo_en": "The header has “← TSPM home” to the courses' common page, in both languages",
+   "titulo_es": "el encabezado lleva «← Inicio MPSD» a la página común de los cursos, en los dos idiomas",
+   "titulo_en": "The header has “← MPSD home” to the courses' common page, in both languages",
    "referencia": "src/App.tsx (URL_INICIO, .inicio-tspm), como OtrasPlataformas.tsx de PM; 00_Inicio_TSPM/sitio || src/App.tsx (URL_INICIO, .inicio-tspm), like PM's OtrasPlataformas.tsx; 00_Inicio_TSPM/sitio",
-   "es": "Los demás cursos tienen en el encabezado el enlace «← Inicio TSPM» a https://hectorfabiotorresc.github.io/. La plataforma de PPM no lo tenía en el disco: se agregó en la barra de todas las páginas, en la misma pestaña, con su estilo y blanco táctil de 44 px en el teléfono.",
-   "en": "The other courses have the “← TSPM home” link to https://hectorfabiotorresc.github.io/ in the header. PPM's platform did not have it on disk: it was added to the bar of every page, same tab, with its style and a 44 px touch target on phones.",
+   "es": "Los demás cursos tienen en el encabezado el enlace «← Inicio MPSD» a https://hectorfabiotorresc.github.io/. La plataforma de PPM no lo tenía en el disco: se agregó en la barra de todas las páginas, en la misma pestaña, con su estilo y blanco táctil de 44 px en el teléfono.",
+   "en": "The other courses have the “← MPSD home” link to https://hectorfabiotorresc.github.io/ in the header. PPM's platform did not have it on disk: it was added to the bar of every page, same tab, with its style and a 44 px touch target on phones.",
    "ok": true
   },
   {
